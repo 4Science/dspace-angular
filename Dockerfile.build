@@ -1,16 +1,18 @@
-FROM node:22.23.4-alpine AS runtime
+# Digest resolved from docker.io/library/node:22.23.4-alpine (multi-arch index).
+FROM node:22.23.4-alpine@sha256:0e1754758c2df4cfa3e68d59e2e1b7374bb7fd9ea6328eaaacf15cc934af8202 AS runtime
 
 ENV NODE_ENV=production \
-NODE_OPTIONS="--max_old_space_size=4096"
-RUN apk add --update python3 make g++ && rm -rf /var/cache/apk/*
-RUN mkdir -p /app/source/config
-
-WORKDIR /app/source
-COPY dist/ ./dist
-RUN ln -s /data/config.prod.yml /app/source/config/config.prod.yml || true
+    NODE_OPTIONS="--max_old_space_size=4096"
 
 RUN adduser -D -h /home/dspace -s /bin/bash dspace
-RUN chown -R dspace:dspace /app/source/
+
+WORKDIR /app/source
+
+COPY --chown=dspace:dspace dist/ ./dist
+
+RUN mkdir -p /app/source/config \
+    && ln -s /data/config.prod.yml /app/source/config/config.prod.yml || true \
+    && chown -R dspace:dspace /app/source/config
 
 USER dspace
 
