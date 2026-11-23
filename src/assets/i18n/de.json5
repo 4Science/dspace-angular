@@ -6228,6 +6228,9 @@
   // "process.new.parameter.file.required": "Please select a file",
   "process.new.parameter.file.required": "Bitte wählen Sie eine Datei aus",
 
+  //"process.new.parameter.file.reupload-required": "The file \"{{ fileName }}\" used by the original process can't be reused. Please select it again.",
+  "process.new.parameter.file.reupload-required": "Die vom ursprünglichen Prozess verwendete Datei \"{{ fileName }}\" kann nicht wiederverwendet werden. Bitte wählen Sie sie erneut aus.",
+
   // "process.new.parameter.integer.required": "Parameter value is required",
   "process.new.parameter.integer.required": "Parameterwert ist erforderlich",
 
