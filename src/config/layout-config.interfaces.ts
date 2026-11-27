@@ -60,6 +60,19 @@ export interface CrisLayoutConfig extends Config {
 
 export interface LayoutConfig extends Config {
   navbar: NavbarConfig;
+  /**
+   * Path of the repository logo, relative to the UI base URL (e.g. 'assets/images/my-logo.png').
+   * Used in the header.
+   */
+  logo: string;
+  /**
+   * High resolution version of the repository logo, relative to the UI base URL.
+   * Used as fallback image for the og:image and twitter:image meta tags (share previews on
+   * social networks, Teams, etc.). Social networks recommend at least 1200x630 px, PNG or JPG (no SVG).
+   * When empty, {@link logo} is used. When {@link logo} is customized but this one is left to its
+   * default value, {@link logo} is used too and a warning is logged at config build time.
+   */
+  logoHD?: string;
 }
 
 export interface SuggestionConfig extends Config {
