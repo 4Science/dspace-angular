@@ -42,6 +42,7 @@ import {
 import { CommunityDataService } from '../../core/data/community-data.service';
 import { AuthorizationDataService } from '../../core/data/feature-authorization/authorization-data.service';
 import { RemoteData } from '../../core/data/remote-data';
+import { PaginationService } from '../../core/pagination/pagination.service';
 import { RouteService } from '../../core/services/route.service';
 import { DSpaceObject } from '../../core/shared/dspace-object.model';
 import { Item } from '../../core/shared/item.model';
@@ -65,6 +66,7 @@ import {
 import { ThemedSearchFormComponent } from '../search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../sidebar/page-with-sidebar.component';
 import { SidebarService } from '../sidebar/sidebar.service';
+import { PaginationServiceStub } from '../testing/pagination-service.stub';
 import { SidebarServiceStub } from '../testing/sidebar-service.stub';
 import { ViewModeSwitchComponent } from '../view-mode-switch/view-mode-switch.component';
 import { ItemExportModalLauncherComponent } from './item-export/item-export-modal-launcher/item-export-modal-launcher.component';
@@ -213,8 +215,10 @@ const routeServiceStub = {
 };
 
 let searchConfigurationServiceStub;
+let paginationServiceStub: PaginationServiceStub;
 
 export function configureSearchComponentTestingModule(compType, additionalDeclarations: any[] = []) {
+  paginationServiceStub = new PaginationServiceStub();
   searchConfigurationServiceStub = jasmine.createSpyObj('SearchConfigurationService', {
     getConfigurationSortOptions: sortOptionsList,
     getConfig: filtersConfigRD$,
@@ -274,6 +278,7 @@ export function configureSearchComponentTestingModule(compType, additionalDeclar
       { provide: APP_DATA_SERVICES_MAP, useValue: {} },
       { provide: APP_CONFIG, useValue: environment },
       { provide: PLATFORM_ID, useValue: 'browser' },
+      { provide: PaginationService, useValue: paginationServiceStub },
       {
         provide: AuthorizationDataService,
         useValue: authorizationDataService,
@@ -495,6 +500,89 @@ describe('SearchComponent', () => {
       tick(100);
       expect(searchConfigurationServiceStub.updateDefaultPagination).not.toHaveBeenCalled();
     }));
+  });
+
+  describe('changeViewMode', () => {
+    const searchResultViewConfig: ContextDisplayConfig = {
+      preferredView: ViewMode.ListElement,
+      listPaginationConfig: { pageSize: 10, pageSizeOptions: [10, 20] },
+      gridPaginationConfig: { pageSize: 12, pageSizeOptions: [12, 24] },
+    };
+
+    beforeEach(fakeAsync(() => {
+      fixture.detectChanges();
+      tick(100);
+      paginationServiceStub.updateRoute.calls.reset();
+    }));
+
+    it('should apply the view mode and its page size in a single navigation', () => {
+      comp.searchResultViewConfig = searchResultViewConfig;
+
+      comp.changeViewMode(ViewMode.GridElement);
+
+      expect(paginationServiceStub.updateRoute).toHaveBeenCalledOnceWith(
+        comp.paginationId,
+        { page: 1, pageSize: 12 },
+        { view: ViewMode.GridElement },
+      );
+    });
+
+    it('should apply the single result per page of the detailed view', () => {
+      comp.searchResultViewConfig = searchResultViewConfig;
+
+      comp.changeViewMode(ViewMode.DetailedListElement);
+
+      expect(paginationServiceStub.updateRoute).toHaveBeenCalledOnceWith(
+        comp.paginationId,
+        { page: 1, pageSize: 1 },
+        { view: ViewMode.DetailedListElement },
+      );
+    });
+
+    it('should fall back to the global grid page size when the context configures none', () => {
+      comp.searchResultViewConfig = undefined;
+
+      comp.changeViewMode(ViewMode.GridElement);
+
+      expect(paginationServiceStub.updateRoute).toHaveBeenCalledOnceWith(
+        comp.paginationId,
+        { page: 1, pageSize: environment.search.gridViewDefaultPageSize },
+        { view: ViewMode.GridElement },
+      );
+    });
+
+    it('should keep the current page size for a view mode without configured pagination', () => {
+      comp.searchResultViewConfig = searchResultViewConfig;
+
+      comp.changeViewMode(ViewMode.Table);
+
+      expect(paginationServiceStub.updateRoute).toHaveBeenCalledOnceWith(
+        comp.paginationId,
+        { page: 1, pageSize: undefined },
+        { view: ViewMode.Table },
+      );
+    });
+
+    it('should undo the single result per page of the detailed view without a configured page size', () => {
+      comp.searchResultViewConfig = undefined;
+      comp.searchOptions$.next(new PaginatedSearchOptions({
+        pagination: Object.assign(new PaginationComponentOptions(), { pageSize: 1 }),
+      }));
+
+      comp.changeViewMode(ViewMode.ListElement);
+
+      expect(paginationServiceStub.updateRoute).toHaveBeenCalledOnceWith(
+        comp.paginationId,
+        { page: 1, pageSize: 10 },
+        { view: ViewMode.ListElement },
+      );
+    });
+
+    it('should reset the results so the new view mode does not render the previous ones', () => {
+      comp.changeViewMode(ViewMode.GridElement);
+
+      expect(comp.resultsRD$.value).toBeNull();
+    });
   });
 
   describe('when the open sidebar button is clicked in mobile view', () => {
