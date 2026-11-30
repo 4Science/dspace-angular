@@ -690,6 +690,8 @@ export const environment: BuildConfig = {
       // If true, show the "Community and Collections" link in the navbar; otherwise, show it in the admin sidebar
       showCommunityCollection: true,
     },
+    logo: 'assets/images/dspace-cris-logo.png',
+    logoHD: 'assets/images/dspace-cris-logo-hd.png',
   },
   security: {
     levels: [
@@ -835,7 +837,6 @@ export const environment: BuildConfig = {
   },
 
   metaTags: {
-    defaultLogo: '/assets/images/dspace-cris-logo.png',
     defaultDescription: 'DSpace is the most widely used repository software with more than 3000 installations around the world. It is free, open source and completely customisable to fit the needs of any organisation.',
   },
 

@@ -792,6 +792,14 @@ layout:
   navbar:
     # If true, show the "Community and Collections" link in the navbar; otherwise, show it in the admin sidebar
     showCommunityCollection: true
+  # Repository logo, path relative to the UI base URL (put the file in src/assets/images or in the theme assets).
+  # Used in the header.
+  logo: assets/images/dspace-cris-logo.png
+  # High resolution version of the same logo, used as preview image when a page is shared
+  # (og:image / twitter:image meta tags: social networks, Teams, ...). At least 1200x630 px, PNG or JPG (no SVG).
+  # ALWAYS customize it together with "logo": if only "logo" is customized, "logo" is used for the previews too
+  # and a warning is logged at startup.
+  logoHD: assets/images/dspace-cris-logo-hd.png
 
 cms:
   metadataList: ['cris.cms.home-header', 'cris.cms.home-news', 'cris.cms.footer']
