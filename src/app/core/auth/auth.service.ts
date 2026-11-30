@@ -85,6 +85,7 @@ import {
   isAuthenticatedLoaded,
   isIdle,
   isTokenRefreshing,
+  getAuthState,
 } from './selectors';
 
 export const LOGIN_ROUTE = '/login';
@@ -720,5 +721,14 @@ export class AuthService {
   public deleteMachineToken(): Observable<RemoteData<NoContent>> {
     return this.authRequestService.deleteToMachineTokenEndpoint();
   }
+  
+  public waitForAuthenticationReady(): Observable<boolean> {
+	return this.store.pipe(
+    select(getAuthState),
+    filter((state) =>!state.blocking &&(!state.authenticated || !!state.authToken)),
+    take(1),
+    map((state) => state.authenticated),
+  );
+}
 
 }
