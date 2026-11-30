@@ -440,6 +440,67 @@ describe('DsDynamicOneboxComponent test suite', () => {
         expect(oneboxComponent.model.value).toBeNull();
       });
     });
+
+    describe('when the form control value changes (e.g. after save/update in edit mode)', () => {
+      beforeEach(() => {
+        oneboxCompFixture = TestBed.createComponent(DsDynamicOneboxComponent);
+        oneboxComponent = oneboxCompFixture.componentInstance;
+        oneboxComponent.group = ONEBOX_TEST_GROUP;
+        oneboxComponent.model = new DynamicOneboxModel(ONEBOX_TEST_MODEL_CONFIG);
+        oneboxCompFixture.detectChanges();
+        spyOn(oneboxComponent, 'setCurrentValue').and.callThrough();
+      });
+
+      afterEach(() => {
+        oneboxCompFixture.destroy();
+        oneboxComponent = null;
+      });
+
+      const emitValueChange = (modelValue: FormFieldMetadataValueObject) => {
+        (oneboxComponent.model as any).value = modelValue;
+        ONEBOX_TEST_GROUP.get('onebox').setValue(Object.assign({}, modelValue));
+      };
+
+      it('should keep the resolved currentValue when the model value has the same authority', () => {
+        const resolved = new FormFieldMetadataValueObject('test', null, null, validAuthority, 'resolved display');
+        oneboxComponent.currentValue = resolved;
+
+        emitValueChange(new FormFieldMetadataValueObject('test', null, null, validAuthority));
+
+        expect(oneboxComponent.setCurrentValue).not.toHaveBeenCalled();
+        expect(oneboxComponent.currentValue).toBe(resolved);
+      });
+
+      it('should update currentValue when the model value has a different authority', () => {
+        oneboxComponent.currentValue = new FormFieldMetadataValueObject('test', null, null, validAuthority, 'old');
+        const other = new FormFieldMetadataValueObject('other', null, null, uuidv4());
+
+        emitValueChange(other);
+
+        expect(oneboxComponent.setCurrentValue).toHaveBeenCalledWith(other);
+        expect(oneboxComponent.currentValue).toBe(other);
+      });
+
+      it('should keep currentValue when there is no authority and the value is the same', () => {
+        const resolved = new FormFieldMetadataValueObject('test', null, null, null, 'testDisplay');
+        oneboxComponent.currentValue = resolved;
+
+        emitValueChange(new FormFieldMetadataValueObject('test'));
+
+        expect(oneboxComponent.setCurrentValue).not.toHaveBeenCalled();
+        expect(oneboxComponent.currentValue).toBe(resolved);
+      });
+
+      it('should update currentValue when there is no authority and the value is different', () => {
+        oneboxComponent.currentValue = new FormFieldMetadataValueObject('test', null, null, null, 'testDisplay');
+        const other = new FormFieldMetadataValueObject('another');
+
+        emitValueChange(other);
+
+        expect(oneboxComponent.setCurrentValue).toHaveBeenCalledWith(other);
+        expect(oneboxComponent.currentValue).toBe(other);
+      });
+    });
   });
 
   xdescribe('Has hierarchical vocabulary', () => {
