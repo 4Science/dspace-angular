@@ -337,6 +337,12 @@ export class SearchConfigurationService implements OnDestroy {
    * size options, and it rebuilds the related subscriptions so the current pagination is
    * recalculated against the new defaults.
    *
+   * This method must never navigate: it reacts to a route change, and triggering a navigation from
+   * there cancels the in-flight navigation, which makes `@ngrx/router-store` restore the previous
+   * URL and leaves the page navigating back and forth indefinitely. The page size matching the new
+   * view mode is written to the route by `SearchComponent.changeViewMode`, as part of the same
+   * navigation that changes the `view` query parameter.
+   *
    * @param defaultPagination   The default pagination overrides to apply (e.g. `pageSize` and
    *                            `pageSizeOptions`).
    */
@@ -349,12 +355,6 @@ export class SearchConfigurationService implements OnDestroy {
       this.unsubscribeFromSearchOptions(this.paginationID);
       this.paginatedSearchOptions.next(updatedValue);
       this.setSearchSubscription(this.paginationID, this.paginatedSearchOptions.value);
-
-      // When a specific page size is requested, also write it to the route so it takes effect even
-      // when an `rpp` query parameter was already set (e.g. after switching the active view mode).
-      if (hasValue(defaultPagination.pageSize)) {
-        this.paginationService.updateRoute(this.paginationID, { page: 1, pageSize: defaultPagination.pageSize });
-      }
     }
   }
 
