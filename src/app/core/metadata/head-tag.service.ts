@@ -121,7 +121,8 @@ export class HeadTagService {
     'application/epub+zip',                                                     // .epub
   ];
 
-  private fallbackImagePath = environment.metaTags.defaultLogo;
+  // Prefer the high resolution logo for share previews, otherwise the header logo
+  private fallbackImagePath = environment.layout.logoHD || environment.layout.logo;
   private defaultPageDescription = environment.metaTags.defaultDescription;
   private origin: string;
 
