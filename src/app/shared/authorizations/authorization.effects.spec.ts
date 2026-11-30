@@ -23,13 +23,14 @@ import {
 } from './authorization.actions';
 import { AuthorizationEffects } from './authorization.effects';
 import { authorizationReducer } from './authorization.reducer';
-
+import { AuthService } from 'src/app/core/auth/auth.service';
 
 
 let authorizationEffects: AuthorizationEffects;
 let actions: Observable<any>;
 let authorizationDataService = new AuthorizationDataServiceStub();
 const featureIDs = environment.siteAuthorizationFeaturesConfig;
+let authService: any;
 
 describe('AuthorizationEffects success', () => {
 
@@ -41,7 +42,7 @@ describe('AuthorizationEffects success', () => {
 
   beforeEach(() => {
     authorizationDataService = new AuthorizationDataServiceStub();
-
+	authService = {waitForAuthenticationReady: () => of(true),};
     TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({ authorizationReducer }, {
@@ -53,6 +54,7 @@ describe('AuthorizationEffects success', () => {
       ],
       providers: [
         { provide: AuthorizationDataService, useValue: authorizationDataService },
+		{ provide: AuthService, useValue: authService },
         AuthorizationEffects,
         provideMockActions(() => actions),
       ],
@@ -88,7 +90,7 @@ describe('AuthorizationEffects error', () => {
 
   beforeEach(() => {
     authorizationDataService = new AuthorizationDataServiceStub(true);
-
+	authService = {waitForAuthenticationReady: () => of(true),};
     TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({ authorizationReducer }, {
@@ -100,6 +102,7 @@ describe('AuthorizationEffects error', () => {
       ],
       providers: [
         { provide: AuthorizationDataService, useValue: authorizationDataService },
+		{ provide: AuthService, useValue: authService },
         AuthorizationEffects,
         provideMockActions(() => actions),
       ],

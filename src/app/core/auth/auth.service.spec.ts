@@ -107,6 +107,7 @@ describe('AuthService test', () => {
       authenticated: true,
       loaded: true,
       loading: false,
+	  blocking: false
       authToken: token,
       user: EPersonMock,
       idle: false,
@@ -115,6 +116,7 @@ describe('AuthService test', () => {
       authenticated: false,
       loaded: true,
       loading: false,
+	  blocking: false
       authToken: undefined,
       user: undefined,
       idle: false,
@@ -296,6 +298,14 @@ describe('AuthService test', () => {
         expect(status).toBe(true);
       });
     });
+	
+	it('should return true when authentication is ready and user is logged in', (done) => {
+      authService.waitForAuthenticationReady().subscribe((authenticated: boolean) => {
+        expect(authenticated).toBe(true);
+        done();
+      });
+    });
+
 
     it('should return the shortlived token when user is logged in', () => {
       authService.getShortlivedToken().subscribe((shortlivedToken: string) => {
@@ -599,6 +609,13 @@ describe('AuthService test', () => {
     it('should return null for the shortlived token', () => {
       authService.getShortlivedToken().subscribe((shortlivedToken: string) => {
         expect(shortlivedToken).toBeNull();
+      });
+    });
+	
+	it('should return false when authentication is ready and user is not logged in', (done) => {
+      authService.waitForAuthenticationReady().subscribe((authenticated: boolean) => {
+        expect(authenticated).toBe(false);
+        done();
       });
     });
   });
