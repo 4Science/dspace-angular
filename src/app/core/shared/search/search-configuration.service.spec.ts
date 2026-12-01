@@ -168,6 +168,27 @@ describe('SearchConfigurationService', () => {
     });
   });
 
+  describe('when updateDefaultPagination is called', () => {
+    let setSearchSubscriptionSpy: jasmine.Spy;
+
+    beforeEach(() => {
+      (service as any).paginationService.updateRoute.calls.reset();
+      setSearchSubscriptionSpy = spyOn(service as any, 'setSearchSubscription').and.callThrough();
+      service.updateDefaultPagination({ pageSize: 9, pageSizeOptions: [9, 18, 36] });
+    });
+
+    it('should rebuild the search subscriptions with the new pagination defaults', () => {
+      expect(setSearchSubscriptionSpy).toHaveBeenCalledTimes(1);
+      const rebuiltDefaults: PaginatedSearchOptions = setSearchSubscriptionSpy.calls.mostRecent().args[1];
+      expect(rebuiltDefaults.pagination.pageSize).toBe(9);
+      expect(rebuiltDefaults.pagination.pageSizeOptions).toEqual([9, 18, 36]);
+    });
+
+    it('should not navigate, as it reacts to a route change', () => {
+      expect((service as any).paginationService.updateRoute).not.toHaveBeenCalled();
+    });
+  });
+
   describe('when subscribeToSearchOptions or subscribeToPaginatedSearchOptions is called', () => {
     beforeEach(() => {
       spyOn(service, 'getCurrentPagination').and.callThrough();

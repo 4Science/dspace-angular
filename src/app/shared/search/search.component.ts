@@ -8,6 +8,7 @@ import {
   Component,
   EventEmitter,
   Inject,
+  inject,
   Input,
   OnDestroy,
   OnInit,
@@ -56,6 +57,7 @@ import { AuthorizationDataService } from '../../core/data/feature-authorization/
 import { FeatureID } from '../../core/data/feature-authorization/feature-id';
 import { PaginatedList } from '../../core/data/paginated-list.model';
 import { RemoteData } from '../../core/data/remote-data';
+import { PaginationService } from '../../core/pagination/pagination.service';
 import { RouteService } from '../../core/services/route.service';
 import { Context } from '../../core/shared/context.model';
 import { DSpaceObject } from '../../core/shared/dspace-object.model';
@@ -483,6 +485,11 @@ export class SearchComponent implements OnDestroy, OnInit {
    */
   @Output() customEvent = new EventEmitter<any>();
 
+  /**
+   * Service used to write the pagination and view mode of the search to the route
+   */
+  private readonly paginationService: PaginationService = inject(PaginationService);
+
   constructor(
     @Inject(PLATFORM_ID) public platformId: any,
     @Inject(SEARCH_CONFIG_SERVICE) public searchConfigService: SearchConfigurationService,
@@ -674,10 +681,41 @@ export class SearchComponent implements OnDestroy, OnInit {
   }
 
   /**
-   * Reset result list on view mode change
+   * Apply the view mode the user picked.
+   *
+   * The `view` query parameter and the page size configured for that view mode are written by a
+   * single navigation: changing the page size afterwards, in reaction to the resulting route change,
+   * would cancel the still in-flight navigation and leave the page navigating back and forth.
+   *
+   * @param viewMode The view mode to switch to
    */
-  public changeViewMode() {
+  public changeViewMode(viewMode: ViewMode): void {
     this.resultsRD$.next(null);
+    this.paginationService.updateRoute(
+      this.paginationId,
+      { page: 1, pageSize: this.getPageSizeForViewMode(viewMode) },
+      { view: viewMode },
+    );
+  }
+
+  /**
+   * Resolve the page size to apply when switching to the given view mode, or `undefined` to keep the
+   * current one.
+   *
+   * @param viewMode The view mode to switch to
+   */
+  private getPageSizeForViewMode(viewMode: ViewMode): number {
+    if (viewMode === ViewMode.DetailedListElement) {
+      // The detailed view shows a single result per page
+      return 1;
+    }
+    const configured: number = getPreferredPagination(this.searchResultViewConfig, viewMode, getGridViewFallback(this.appConfig.search))?.pageSize;
+    if (hasValue(configured)) {
+      return configured;
+    }
+    // Without a configured page size, only the single result per page of the detailed view has to be
+    // undone, as no other view mode can be rendered with it
+    return Number(this.searchOptions$.value?.pagination?.pageSize) === 1 ? 10 : undefined;
   }
 
   /**
