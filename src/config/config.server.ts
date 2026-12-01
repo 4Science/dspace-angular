@@ -181,6 +181,41 @@ const buildBaseUrl = (config: ServerConfig): void => {
 
 
 /**
+ * Resolve the logo configuration, so that share previews never show a logo different from the header one:
+ * - the deprecated metaTags.defaultLogo is used as layout.logoHD when the latter is not customized
+ * - when layout.logo is customized but layout.logoHD is left to its default value, layout.logo is used
+ *   as layout.logoHD as well, and a warning is logged
+ * @param appConfig the app config to update
+ */
+const resolveLogoConfig = (appConfig: AppConfig): void => {
+  const defaultLayout = new DefaultAppConfig().layout;
+  const layout = appConfig.layout;
+  const isDefaultLogoHD = layout.logoHD === defaultLayout.logoHD;
+
+  // metaTags.defaultLogo has no default value anymore, so overrideWithEnvironment would silently skip
+  // DSPACE_METATAGS_DEFAULTLOGO: read it explicitly to keep backward compatibility
+  const deprecatedEnvLogo = ENV('METATAGS_DEFAULTLOGO', true);
+  if (isNotEmpty(deprecatedEnvLogo)) {
+    console.warn(`${bold(DSPACE('METATAGS_DEFAULTLOGO'))} is deprecated, use ${bold(DSPACE('LAYOUT_LOGOHD'))} instead.`);
+    appConfig.metaTags = { ...appConfig.metaTags, defaultLogo: deprecatedEnvLogo };
+  } else if (isNotEmpty(appConfig.metaTags?.defaultLogo)) {
+    console.warn(`${bold('metaTags.defaultLogo')} is deprecated, use ${bold('layout.logoHD')} instead.`);
+  }
+
+  if (isNotEmpty(appConfig.metaTags?.defaultLogo) && isDefaultLogoHD) {
+    layout.logoHD = appConfig.metaTags.defaultLogo;
+  } else if (layout.logo !== defaultLayout.logo && isDefaultLogoHD) {
+    console.warn(`${bold('layout.logo')} has been customized but ${bold('layout.logoHD')} still points to the default ` +
+      `logo (${defaultLayout.logoHD}): ${bold('layout.logo')} will be used for the share previews (og:image, twitter:image). ` +
+      `Set ${bold('layout.logoHD')} to a high resolution version of the logo (at least 1200x630 px, no SVG).`);
+    layout.logoHD = layout.logo;
+  }
+
+  // Keep the deprecated property aligned, for custom code still reading metaTags.defaultLogo
+  appConfig.metaTags = { ...appConfig.metaTags, defaultLogo: layout.logoHD || layout.logo };
+};
+
+/**
  * Build app config with the following chain of override.
  *
  * local config -> environment local config -> external config -> environment variable
@@ -256,6 +291,9 @@ export const buildAppConfig = (destConfigPath?: string, mapping?: ServerHashedFi
   // Build base URLs if not already specified via configuration or environment variables.
   buildBaseUrl(appConfig.ui);
   buildBaseUrl(appConfig.rest);
+
+  // Keep header logo and share preview logo consistent
+  resolveLogoConfig(appConfig);
 
   if (isNotEmpty(destConfigPath)) {
     const content = JSON.stringify(appConfig, null, 2);

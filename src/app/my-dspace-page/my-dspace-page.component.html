@@ -10,6 +10,7 @@
            [context]="context()"
            [viewModeList]="viewModeList"
            [showThumbnails]="false"
+           [searchResultViewConfig]="searchResultViewConfig"
            [selectable]="(currentConfiguration$ | async) === workflowType"
            [selectionConfig]="{ repeatable: true, listId: listId }"
            (deselectObject)="onDeselectObject($event)"

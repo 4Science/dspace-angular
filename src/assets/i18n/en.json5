@@ -2813,6 +2813,8 @@
 
   "form.other-information.ror_orgunit_countryName": "ROR country",
 
+  "form.other-information.dc_title": "Title",
+
   "form.entry.source.local": "",
 
   "form.entry.source.orcid": "",
@@ -4205,6 +4207,20 @@
 
   "itemtemplate.edit.metadata.save-button": "Save",
 
+  "itemtemplate.edit.metadata.authority.label": "Authority: ",
+
+  "itemtemplate.edit.metadata.edit.authority.key": "Edit authority key",
+
+  "itemtemplate.edit.metadata.edit.buttons.open-authority-edition": "Unlock the authority key value for manual editing",
+
+  "itemtemplate.edit.metadata.edit.buttons.close-authority-edition": "Lock the authority key value for manual editing",
+
+  "itemtemplate.edit.metadata.edit.buttons.enable-free-text-editing": "Enable free-text editing",
+
+  "itemtemplate.edit.metadata.edit.buttons.disable-free-text-editing": "Disable free-text editing",
+
+  "itemtemplate.edit.metadata.edit.buttons.virtual": "This is a virtual metadata value, i.e. a value inherited from a related entity. It can’t be modified directly.",
+
   "journal.listelement.badge": "Journal",
 
   "journal.page.description": "Description",
@@ -5371,6 +5387,8 @@
   "suggestion.source.openaire": "OpenAIRE Graph",
 
   "suggestion.source.orcidWorks": "ORCID Integration",
+
+  "suggestion.source.openalex": "OpenAlex",
 
   "suggestion.from.source": "from the ",
 
@@ -6693,6 +6711,22 @@
 
   "submission.import-external.source.rorOrgUnits": "Research Organization Registry (ROR)",
 
+  "submission.import-external.source.openalexPublication": "OpenAlex Search by Title",
+
+  "submission.import-external.source.openalexPublicationByAuthorId": "OpenAlex Search by Author ID",
+
+  "submission.import-external.source.openalexPublicationByDOI": "OpenAlex Search by DOI",
+
+  "submission.import-external.source.openalexPerson": "OpenAlex Search by name",
+
+  "submission.import-external.source.openalexJournal": "OpenAlex Journals",
+
+  "submission.import-external.source.openalexInstitution": "OpenAlex Institutions",
+
+  "submission.import-external.source.openalexPublisher": "OpenAlex Publishers",
+
+  "submission.import-external.source.openalexFunder": "OpenAlex Funders",
+
   "submission.import-external.preview.title.Equipment": "Equipment Preview",
 
   "submission.import-external.preview.title.Event": "Event Preview",
@@ -7007,6 +7041,26 @@
 
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.opfJournal": "Jisc Open policy finder of Journal",
 
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexPerson": "OpenAlex ({{ count }})",
+
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexInstitution": "OpenAlex Search by Institution ({{ count }})",
+
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexPublisher": "OpenAlex Search by Publisher ({{ count }})",
+
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexFunder": "OpenAlex Search by Funder ({{ count }})",
+
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.dataciteProject": "DataCite Search by Project ({{ count }})",
+
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPerson": "Search Results",
+
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexInstitution": "Search Results",
+
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPublisher": "Search Results",
+
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexFunder": "Search Results",
+
+  "submission.sections.describe.relationship-lookup.selection-tab.title.dataciteProject": "Search Results",
+
   "submission.sections.describe.relationship-lookup.selection-tab.title.isProjectOfPublication": "Project",
 
   "submission.sections.describe.relationship-lookup.title.isProjectOfPublication": "Projects",
@@ -7132,6 +7186,8 @@
   "submission.sections.describe.relationship-lookup.selection-tab.title.wos": "Search Results",
 
   "submission.sections.describe.relationship-lookup.selection-tab.title.ror": "Search Results",
+
+  "submission.sections.describe.relationship-lookup.selection-tab.title.opfJournal": "Search Results",
 
   "submission.sections.describe.relationship-lookup.selection-tab.title": "Search Results",
 
@@ -7477,7 +7533,7 @@
 
   "submission.sections.jisc.record.information.uri": "URI",
 
-  "submission.sections.sherpa.error.message": "There was an error retrieving sherpa information",
+  "submission.sections.jisc.error.message": "There was an error retrieving Jisc Open policy finder information",
 
   "submission.sections.jisc.error.message": "There was an error retrieving Jisc Open policy finder information",
 

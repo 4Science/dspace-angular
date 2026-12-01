@@ -16,6 +16,8 @@ import {
   of,
 } from 'rxjs';
 
+import { APP_CONFIG } from '../../../../../../config/app-config.interface';
+import { environment } from '../../../../../../environments/environment.test';
 import { AuthService } from '../../../../../core/auth/auth.service';
 import { EPerson } from '../../../../../core/eperson/models/eperson.model';
 import { CrisLayoutBox } from '../../../../../core/layout/models/box.model';
@@ -94,6 +96,7 @@ describe('CrisLayoutRelationBoxComponent', () => {
         { provide: 'boxProvider', useValue: testBox },
         { provide: 'itemProvider', useValue: testItem },
         { provide: AuthService, useValue: authService },
+        { provide: APP_CONFIG, useValue: environment },
       ],
     })
       .overrideComponent(CrisLayoutRelationBoxComponent, { remove: { imports: [ThemedConfigurationSearchPageComponent] } }).compileComponents();
@@ -117,6 +120,10 @@ describe('CrisLayoutRelationBoxComponent', () => {
 
     it('should have set scope in searchFilter', () => {
       expect(component.searchFilter).toContain('scope=' + testItem.id);
+    });
+
+    it('should expose the crisRelationBox preferred search result view configuration', () => {
+      expect(component.searchResultViewConfig).toBe(environment.search.preferredContextConfig.crisRelationBox);
     });
 
     it('info message cannot be shown', fakeAsync(() => {

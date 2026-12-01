@@ -4,6 +4,7 @@ import { IdentifierSubtypesIconPositionEnum } from 'src/config/identifier-subtyp
 
 import { FeatureID } from '../app/core/data/feature-authorization/feature-id';
 import { RestRequestMethod } from '../app/core/data/rest-request-method';
+import { ViewMode } from '../app/core/shared/view-mode.model';
 import { NotificationAnimationsType } from '../app/shared/notifications/models/notification-animations-type';
 import { AdvancedAttachmentElementType } from '../config/advanced-attachment-rendering.config';
 
@@ -21,11 +22,11 @@ export const environment: BuildConfig = {
     replaceRestUrl: false,
     excludePathPatterns: [
       {
-        pattern: '^/communities/[a-f0-9-]{36}/browse(/.*)?$',
+        pattern: '^/communities/[a-f0-9-]{36}/(browse|search)(/.*)?$',
         flag: 'i',
       },
       {
-        pattern: '^/collections/[a-f0-9-]{36}/browse(/.*)?$',
+        pattern: '^/collections/[a-f0-9-]{36}/(browse|search)(/.*)?$',
         flag: 'i',
       },
       { pattern: '^/browse/' },
@@ -462,6 +463,36 @@ export const environment: BuildConfig = {
       enabled: false,
       filter: ['title', 'author', 'subject', 'entityType'],
     },
+    filterPlaceholdersCount: 5,
+    gridViewDefaultPageSize: 9,
+    gridViewPageSizeOptions: [9, 18, 36],
+    preferredContextConfig: {
+      searchPage: {
+        preferredView: ViewMode.GridElement,
+        listPaginationConfig: {
+          pageSize: 20,
+          pageSizeOptions: [10, 20, 40, 60],
+        },
+        gridPaginationConfig: {
+          pageSize: 12,
+          pageSizeOptions: [12, 24, 48],
+        },
+      },
+      mydspacePage: {
+        preferredView: ViewMode.DetailedListElement,
+        listPaginationConfig: {
+          pageSize: 40,
+          pageSizeOptions: [20, 40, 60],
+        },
+      },
+      crisRelationBox: {
+        preferredView: ViewMode.GridElement,
+        gridPaginationConfig: {
+          pageSize: 9,
+          pageSizeOptions: [9, 18, 36],
+        },
+      },
+    },
   },
 
   notifyMetrics: [
@@ -639,6 +670,8 @@ export const environment: BuildConfig = {
       // If true, show the "Community and Collections" link in the navbar; otherwise, show it in the admin sidebar
       showCommunityCollection: true,
     },
+    logo: 'assets/images/dspace-cris-logo.png',
+    logoHD: 'assets/images/dspace-cris-logo-hd.png',
   },
   security: {
     levels: [
@@ -784,7 +817,6 @@ export const environment: BuildConfig = {
   },
 
   metaTags: {
-    defaultLogo: '/assets/images/dspace-cris-logo.png',
     defaultDescription: 'DSpace is the most widely used repository software with more than 3000 installations around the world. It is free, open source and completely customisable to fit the needs of any organisation.',
   },
 

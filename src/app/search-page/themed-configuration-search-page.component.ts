@@ -5,6 +5,7 @@ import {
   Output,
 } from '@angular/core';
 
+import { ContextDisplayConfig } from '../../config/search-page-config.interface';
 import { Context } from '../core/shared/context.model';
 import { ViewMode } from '../core/shared/view-mode.model';
 import { CollectionElementLinkType } from '../shared/object-collection/collection-element-link.type';
@@ -123,6 +124,12 @@ export class ThemedConfigurationSearchPageComponent extends ThemedComponent<Conf
   @Input() viewModeList: ViewMode[];
 
   /**
+   * The preferred search result view configuration used to resolve the initial view mode and the
+   * pagination for each view mode.
+   */
+  @Input() searchResultViewConfig: ContextDisplayConfig;
+
+  /**
    * Defines whether or not to show the scope selector
    */
   @Input() showScopeSelector: boolean;
@@ -223,6 +230,7 @@ export class ThemedConfigurationSearchPageComponent extends ThemedComponent<Conf
     'showViewModes',
     'useUniquePageId',
     'viewModeList',
+    'searchResultViewConfig',
     'showScopeSelector',
     'trackStatistics',
     'query',

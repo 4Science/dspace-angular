@@ -19,6 +19,11 @@ import {
   take,
 } from 'rxjs/operators';
 
+import {
+  APP_CONFIG,
+  AppConfig,
+} from '../../../../../../config/app-config.interface';
+import { ContextDisplayConfig } from '../../../../../../config/search-page-config.interface';
 import { AuthService } from '../../../../../core/auth/auth.service';
 import { EPerson } from '../../../../../core/eperson/models/eperson.model';
 import {
@@ -68,13 +73,21 @@ export class CrisLayoutRelationBoxComponent extends CrisLayoutBoxModelComponent 
    */
   searchResultNotice: string;
 
+  /**
+   * The preferred search result view configuration for the relation box. It defines the initial view
+   * mode and the pagination for each view mode, and is passed to the search component.
+   */
+  searchResultViewConfig: ContextDisplayConfig;
+
   constructor(
     protected authService: AuthService,
     protected translateService: TranslateService,
     @Inject('boxProvider') public boxProvider: CrisLayoutBox,
     @Inject('itemProvider') public itemProvider: Item,
+    @Inject(APP_CONFIG) protected appConfig: AppConfig,
   ) {
     super(translateService, boxProvider, itemProvider);
+    this.searchResultViewConfig = this.appConfig.search?.preferredContextConfig?.crisRelationBox;
   }
 
   ngOnInit(): void {

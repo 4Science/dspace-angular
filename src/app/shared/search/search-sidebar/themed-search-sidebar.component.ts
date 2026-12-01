@@ -36,7 +36,9 @@ export class ThemedSearchSidebarComponent extends ThemedComponent<SearchSidebarC
   @Input() filters: Observable<RemoteData<SearchFilterConfig[]>>;
   @Input() resultCount: number;
   @Input() viewModeList: ViewMode[];
+  @Input() initViewMode: ViewMode;
   @Input() showViewModes: boolean;
+  @Input() disableViewModes: boolean;
   @Input() inPlaceSearch: boolean;
   @Input() searchOptions: PaginatedSearchOptions;
   @Input() sortOptionsList: SortOptions[];
@@ -47,7 +49,7 @@ export class ThemedSearchSidebarComponent extends ThemedComponent<SearchSidebarC
 
   protected inAndOutputNames: (keyof SearchSidebarComponent & keyof this)[] = [
     'configuration', 'configurationList', 'currentScope', 'currentSortOption',
-    'resultCount', 'filters', 'viewModeList', 'showViewModes', 'inPlaceSearch',
+    'resultCount', 'filters', 'viewModeList', 'initViewMode', 'showViewModes', 'disableViewModes', 'inPlaceSearch',
     'searchOptions', 'sortOptionsList', 'refreshFilters', 'toggleSidebar', 'changeConfiguration',
     'changeViewMode',
   ];

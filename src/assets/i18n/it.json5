@@ -6860,6 +6860,27 @@
   // "itemtemplate.edit.metadata.save-button": "Save",
   "itemtemplate.edit.metadata.save-button": "Salva",
 
+  // "itemtemplate.edit.metadata.authority.label": "Authority: ",
+  "itemtemplate.edit.metadata.authority.label": "Authority: ",
+
+  // "itemtemplate.edit.metadata.edit.authority.key": "Edit authority key",
+  "itemtemplate.edit.metadata.edit.authority.key": "Modifica la chiave di authority",
+
+  // "itemtemplate.edit.metadata.edit.buttons.open-authority-edition": "Unlock the authority key value for manual editing",
+  "itemtemplate.edit.metadata.edit.buttons.open-authority-edition": "Sblocca il valore della chiave di authority per la modifica manuale",
+
+  // "itemtemplate.edit.metadata.edit.buttons.close-authority-edition": "Lock the authority key value for manual editing",
+  "itemtemplate.edit.metadata.edit.buttons.close-authority-edition": "Blocca il valore della chiave di authority per la modifica manuale",
+
+  // "itemtemplate.edit.metadata.edit.buttons.enable-free-text-editing": "Enable free-text editing",
+  "itemtemplate.edit.metadata.edit.buttons.enable-free-text-editing": "Abilita la modifica a testo libero",
+
+  // "itemtemplate.edit.metadata.edit.buttons.disable-free-text-editing": "Disable free-text editing",
+  "itemtemplate.edit.metadata.edit.buttons.disable-free-text-editing": "Disabilita la modifica a testo libero",
+
+  // "itemtemplate.edit.metadata.edit.buttons.virtual": "This is a virtual metadata value, i.e. a value inherited from a related entity. It can’t be modified directly.",
+  "itemtemplate.edit.metadata.edit.buttons.virtual": "Si tratta di un valore virtuale di metadati, cioè un valore ereditato da un'entità correlata. Non può essere modificato direttamente.",
+
   // "journal.listelement.badge": "Journal",
   "journal.listelement.badge": "Periodico",
 
@@ -10891,6 +10912,15 @@
   "submission.import-external.source.loading": "Caricamento ...",
 
   // "submission.import-external.source.opfJournal": "Jisc Open policy finder Journals",
+  "submission.import-external.source.opfJournal": "SHERPA Journals",
+
+  // "submission.import-external.source.opfJournalIssn": "Jisc Open policy finder Journals by ISSN",
+  "submission.import-external.source.opfJournalIssn": "SHERPA Journals by ISSN",
+
+  // "submission.import-external.source.opfPublisher": "Jisc Open policy finder Publishers",
+  "submission.import-external.source.opfPublisher": "SHERPA Publishers",
+
+  // "submission.import-external.source.openaire": "OpenAIRE Search by Authors",
   // TODO New key - Add a translation
   "submission.import-external.source.opfJournal": "Jisc Open policy finder Journals",
 
@@ -11429,6 +11459,10 @@
   // TODO New key - Add a translation
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.isOrgUnitOfProject": "OrgUnit of the Project",
 
+  // "submission.sections.describe.relationship-lookup.search-tab.tab-title.opfJournal": "Jisc Open policy finder of Journal",
+  // TODO New key - Add a translation
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.opfJournal": "Jisc Open policy finder of Journal",
+
   // "submission.sections.describe.relationship-lookup.selection-tab.title.isProjectOfPublication": "Project",
   "submission.sections.describe.relationship-lookup.selection-tab.title.isProjectOfPublication": "Progetti",
 
@@ -11621,6 +11655,10 @@
   // "submission.sections.describe.relationship-lookup.selection-tab.title.ror": "Search Results",
   // TODO New key - Add a translation
   "submission.sections.describe.relationship-lookup.selection-tab.title.ror": "Search Results",
+
+  // "submission.sections.describe.relationship-lookup.selection-tab.title.opfJournal": "Search Results",
+  // TODO New key - Add a translation
+  "submission.sections.describe.relationship-lookup.selection-tab.title.opfJournal": "Search Results",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title": "Search Results",
   "submission.sections.describe.relationship-lookup.selection-tab.title": "Risultati della ricerca",
@@ -12158,9 +12196,8 @@
   // "submission.sections.jisc.record.information.uri": "URI",
   "submission.sections.jisc.record.information.uri": "URI",
 
-  // "submission.sections.sherpa.error.message": "There was an error retrieving sherpa information",
-  // TODO Source message changed - Revise the translation
-  "submission.sections.sherpa.error.message": "Si è verificato un errore nel recuperare le informazioni da Sherpa",
+  // "submission.sections.jisc.error.message": "There was an error retrieving Jisc Open policy finder information",
+  "submission.sections.jisc.error.message": "Si è verificato un errore nel recuperare le informazioni da Sherpa",
 
   // "submission.submit.breadcrumbs": "New submission",
   "submission.submit.breadcrumbs": "Nuova immissione",
@@ -15160,6 +15197,10 @@
   // "form.other-information.selection.alternative-names": "Select alternative name",
   // TODO New key - Add a translation
   "form.other-information.selection.alternative-names": "Select alternative name",
+
+  // "form.other-information.dc_title": "Title",
+  // TODO New key - Add a translation
+  "form.other-information.dc_title": "Titolo",
 
   // "meta.tag.missing.description": "No description available",
   // TODO New key - Add a translation

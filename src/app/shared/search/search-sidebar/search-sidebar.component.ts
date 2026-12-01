@@ -90,9 +90,19 @@ export class SearchSidebarComponent implements OnInit {
   @Input() viewModeList: ViewMode[];
 
   /**
+   * The initial view mode used to render the results, based on the preferred display view configuration.
+   */
+  @Input() initViewMode: ViewMode;
+
+  /**
    * Whether to show the view mode switch
    */
   @Input() showViewModes = true;
+
+  /**
+   * Whether the view mode switch is disabled (e.g. while the search results are being retrieved)
+   */
+  @Input() disableViewModes = false;
 
   /**
    * True when the search component should show results on the current page
