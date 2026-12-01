@@ -12,7 +12,7 @@
 
 <div class="d-flex justify-content-between">
   @if (!disableHeader) {
-    <h1>{{ ((configuration$ | async) ? (configuration$ | async) + '.search.results.head' : 'search.results.head') | translate }}</h1>
+    <h1>{{ ((configuration$ | async) ? (configuration$ | async) + '.search.results.head' : 'search.results.head') | translate: { default: ('search.results.head' | translate) } }}</h1>
   }
   @if (showCsvExport) {
     <ds-search-export-csv [searchConfig]="searchConfig" [total]="searchResults?.payload?.totalElements"></ds-search-export-csv>
@@ -40,6 +40,7 @@
       [showCorrection]="showCorrection"
       [showWorkflowStatistics]="showWorkflowStatistics"
       [customData]="customData"
+      [initViewMode]="initViewMode"
       (contentChange)="contentChange.emit($event)"
       (customEvent)="emitCustomEvent($event)"
       (deselectObject)="deselectObject.emit($event)"
@@ -52,6 +53,7 @@
   <ds-search-results-skeleton
     [showFallbackMessages]="true"
     [showThumbnails]="showThumbnails"
+    [initViewMode]="initViewMode"
     [numberOfResults]="searchConfig.pagination.pageSize"
   ></ds-search-results-skeleton>
 }

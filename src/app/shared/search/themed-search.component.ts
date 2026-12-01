@@ -5,6 +5,7 @@ import {
   Output,
 } from '@angular/core';
 
+import { ContextDisplayConfig } from '../../../config/search-page-config.interface';
 import { Context } from '../../core/shared/context.model';
 import { DSpaceObject } from '../../core/shared/dspace-object.model';
 import { ViewMode } from '../../core/shared/view-mode.model';
@@ -71,6 +72,7 @@ export class ThemedSearchComponent extends ThemedComponent<SearchComponent> {
     'trackStatistics',
     'useUniquePageId',
     'viewModeList',
+    'searchResultViewConfig',
   ];
 
   @Input() configurationList: SearchConfigurationOption[];
@@ -134,6 +136,8 @@ export class ThemedSearchComponent extends ThemedComponent<SearchComponent> {
   @Input() useUniquePageId: boolean;
 
   @Input() viewModeList: ViewMode[];
+
+  @Input() searchResultViewConfig: ContextDisplayConfig;
 
   @Input() showScopeSelector: boolean;
 

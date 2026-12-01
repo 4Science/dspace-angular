@@ -13,6 +13,11 @@ import {
   tap,
 } from 'rxjs/operators';
 
+import {
+  APP_CONFIG,
+  AppConfig,
+} from '../../config/app-config.interface';
+import { ContextDisplayConfig } from '../../config/search-page-config.interface';
 import { MyDSpaceResponseParsingService } from '../core/data/mydspace-response-parsing.service';
 import { MyDSpaceRequest } from '../core/data/request.models';
 import { RequestService } from '../core/data/request.service';
@@ -95,6 +100,12 @@ export class MyDSpacePageComponent implements OnInit {
    */
   viewModeList = [ViewMode.ListElement, ViewMode.DetailedListElement];
 
+  /**
+   * The preferred search result view configuration for MyDSpace. It defines the initial view mode and
+   * the pagination for each view mode, and is passed to the search component.
+   */
+  searchResultViewConfig: ContextDisplayConfig;
+
   public readonly workflowType = MyDSpaceConfigurationValueType.Workflow;
 
   /**
@@ -108,8 +119,10 @@ export class MyDSpacePageComponent implements OnInit {
     protected service: SearchService,
     protected selectableListService: SelectableListService,
     @Inject(SEARCH_CONFIG_SERVICE) public searchConfigService: MyDSpaceConfigurationService,
+    @Inject(APP_CONFIG) protected appConfig: AppConfig,
   ) {
     this.service.setServiceOptions(MyDSpaceResponseParsingService, MyDSpaceRequest);
+    this.searchResultViewConfig = this.appConfig.search?.preferredContextConfig?.mydspacePage;
   }
 
   /**
