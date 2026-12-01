@@ -16,7 +16,6 @@ import {
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import {
   Observable,
@@ -46,6 +45,7 @@ import {
   isNotEmpty,
 } from '../../empty.util';
 import { ThemedLoadingComponent } from '../../loading/themed-loading.component';
+import { SafeNgbTooltipDirective } from '../../safe-ngb-tooltip.directive';
 import { FormFieldMetadataValueObject } from '../builder/models/form-field-metadata-value.model';
 import { VocabularyTreeFlatDataSource } from './vocabulary-tree-flat-data-source';
 import { VocabularyTreeFlattener } from './vocabulary-tree-flattener';
@@ -72,7 +72,7 @@ export type VocabularyTreeItemType = FormFieldMetadataValueObject | VocabularyEn
     BtnDisabledDirective,
     CdkTreeModule,
     FormsModule,
-    NgbTooltip,
+    SafeNgbTooltipDirective,
     ThemedLoadingComponent,
     TranslateModule,
   ],
