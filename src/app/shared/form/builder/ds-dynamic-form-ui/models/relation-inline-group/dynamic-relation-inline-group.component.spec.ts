@@ -269,6 +269,16 @@ describe('DsDynamicRelationInlineGroupComponent test suite', () => {
       expect(formArrayModel.length).toEqual(1);
       expect((formArrayModel[0]) instanceof DynamicRowArrayModel).toBeTruthy();
       expect(formArrayModel[0].id).toBe('dc_contributor_author_array');
+      expect(formArrayModel[0].notRepeatable).toBe(true);
+
+    });
+
+    it('should init a repeatable array model when the group is repeatable', () => {
+      groupComp.model = new DynamicRelationGroupModel({ ...FORM_GROUP_TEST_MODEL_CONFIG, repeatable: true });
+      const formConfig = { rows: groupComp.model.formConfiguration } as SubmissionFormsModel;
+      const formArrayModel = groupComp.initArrayModel(formConfig);
+
+      expect(formArrayModel[0].notRepeatable).toBe(false);
 
     });
 
