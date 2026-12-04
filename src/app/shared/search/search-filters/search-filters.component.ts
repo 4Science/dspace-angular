@@ -1,16 +1,10 @@
 import { AsyncPipe } from '@angular/common';
 import {
-  AfterViewChecked,
   Component,
-  DestroyRef,
   Inject,
-  inject,
   Input,
-  OnDestroy,
   OnInit,
-  ViewChildren,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   Router,
   RouterLink,
@@ -22,7 +16,6 @@ import {
   Observable,
 } from 'rxjs';
 import {
-  distinctUntilChanged,
   filter,
   map,
   take,
@@ -37,7 +30,6 @@ import { SearchService } from '../../../core/shared/search/search.service';
 import { SearchConfigurationService } from '../../../core/shared/search/search-configuration.service';
 import { SearchFilterService } from '../../../core/shared/search/search-filter.service';
 import { SEARCH_CONFIG_SERVICE } from '../../../my-dspace-page/my-dspace-configuration.service';
-import { hasValue } from '../../empty.util';
 import { currentPath } from '../../utils/route.utils';
 import { AppliedFilter } from '../models/applied-filter.model';
 import { SearchFilterConfig } from '../models/search-filter-config.model';
@@ -54,7 +46,7 @@ import { SearchFilterComponent } from './search-filter/search-filter.component';
 /**
  * This component represents the part of the search sidebar that contains filters.
  */
-export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestroy {
+export class SearchFiltersComponent implements OnInit {
   /**
    * An observable containing configuration about which filters are shown and how they are shown
    */
@@ -86,16 +78,6 @@ export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestr
    */
   @Input() refreshFilters: BehaviorSubject<boolean>;
 
-  /**
-   * List of element references to all filters
-   */
-  @ViewChildren('searchFilter') searchFilter;
-
-  /**
-   * counts for the active filters
-   */
-  availableFilters$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
-
   appliedFilters: Map<string, AppliedFilter[]> = new Map();
 
   /**
@@ -114,10 +96,6 @@ export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestr
    * Used to determine when all filters for a configuration have been processed
    */
   private finalFiltersComputed = [];
-
-  private allFiltersComputed = false;
-
-  private destroyRef = inject(DestroyRef);
 
   subs = [];
   filterLabel = 'search';
@@ -224,14 +202,7 @@ export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestr
           }
           return result;
         }),
-        // Automatically complete the observable after one emission
-        take(1),
-      ).subscribe((results) => {
-        if (results.totalFilters === results.currentComputed) {
-          this.allFiltersComputed = true;
-          this.availableFilters$.next(this.searchFilter?._results.some(element => element.nativeElement?.children[0]?.children.length > 0));
-        }
-      });
+      ).pipe(take(1)).subscribe(); // Execute the pipeline once and complete
     }
   }
 
@@ -280,39 +251,8 @@ export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestr
    * @param configuration The configuration identifier to get the count for
    * @returns The number of computed filters, or 0 if none found
    */
-  private getCurrentFiltersComputed(configuration: string) {
+  getCurrentFiltersComputed(configuration: string): number {
     const configFilter = this.findConfigInCurrentFilters(configuration);
     return configFilter?.filtersComputed || 0;
   }
-
-  /**
-   * Gets the final number of computed filters for a specific configuration
-   * @param configuration The configuration identifier to get the count for
-   * @returns The number of computed filters in the final state, or 0 if none found
-   */
-  getFinalFiltersComputed(configuration: string): number {
-    const configFilter = this.findConfigInFinalFilters(configuration);
-    return configFilter?.filtersComputed || 0;
-  }
-
-  ngAfterViewChecked() {
-    this.searchFilter.changes.pipe(
-      filter(() => this.allFiltersComputed),
-      map((filters: any) => {
-        return filters?._results.some(element => element.nativeElement?.children[0]?.children.length > 0);
-      }),
-      distinctUntilChanged(),
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe(this.availableFilters$);
-  }
-
-  ngOnDestroy() {
-    this.subs.forEach((sub) => {
-      if (hasValue(sub)) {
-        sub.unsubscribe();
-      }
-    });
-  }
-
-
 }

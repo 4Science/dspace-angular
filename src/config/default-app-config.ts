@@ -686,10 +686,34 @@ export class DefaultAppConfig implements AppConfig {
       filter: ['title', 'author', 'subject', 'entityType'],
     },
     filterPlaceholdersCount: 5,
-    preferredDisplayView: {
-      searchPage: ViewMode.ListElement,
-      mydspacePage: ViewMode.ListElement,
-      crisRelationBox: ViewMode.ListElement,
+    gridViewDefaultPageSize: 9,
+    gridViewPageSizeOptions: [9, 18, 36, 60, 81, 99],
+    preferredContextConfig: {
+      searchPage: {
+        preferredView: ViewMode.ListElement,
+        listPaginationConfig: {
+          pageSize: 10,
+          pageSizeOptions: [5, 10, 20, 40, 60, 80, 100],
+        },
+        gridPaginationConfig: {
+          pageSize: 6,
+          pageSizeOptions: [6, 12, 21],
+        },
+      },
+      mydspacePage: {
+        preferredView: ViewMode.ListElement,
+        listPaginationConfig: {
+          pageSize: 10,
+          pageSizeOptions: [5, 10, 20, 40, 60, 80, 100],
+        },
+      },
+      crisRelationBox: {
+        preferredView: ViewMode.ListElement,
+        listPaginationConfig: {
+          pageSize: 10,
+          pageSizeOptions: [5, 10, 20, 40, 60, 80, 100],
+        },
+      },
     },
   };
 
@@ -874,6 +898,12 @@ export class DefaultAppConfig implements AppConfig {
       // If true, show the "Community and Collections" link in the navbar; otherwise, show it in the admin sidebar
       showCommunityCollection: true,
     },
+    // Repository logo (path relative to the UI base URL), used in the header.
+    logo: 'assets/images/dspace-cris-logo.png',
+    // High resolution logo, used for the share previews (og:image, twitter:image meta tags).
+    // Recommended at least 1200x630 px, PNG or JPG (no SVG). When empty, logo is used.
+    // NOTE: when customizing logo, customize logoHD too.
+    logoHD: 'assets/images/dspace-cris-logo-hd.png',
   };
 
   security: MetadataSecurityConfig = {
@@ -1017,7 +1047,6 @@ export class DefaultAppConfig implements AppConfig {
   };
 
   metaTags: MetaTagsConfig = {
-    defaultLogo: '/assets/images/dspace-cris-logo-hd.png',
     defaultDescription: 'DSpace-CRIS is a comprehensive, free and open-source Research Information Management System (CRIS/RIMS).\n' +
       'It is based on DSpace, providing broader functionality and an expanded data model, relying on its large community.\n' +
       'It is compliant with and supports key international standards, facilitating interoperability and data transfer.\n' +

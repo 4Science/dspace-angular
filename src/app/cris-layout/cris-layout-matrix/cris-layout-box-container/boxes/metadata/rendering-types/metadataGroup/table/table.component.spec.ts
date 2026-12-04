@@ -143,4 +143,17 @@ describe('TableComponent', () => {
     done();
 
   });
+
+  it('should render the table with borders', () => {
+    const table = fixture.debugElement.query(By.css('table'));
+    expect(table.nativeElement.classList).toContain('table-bordered');
+    expect(table.nativeElement.classList).not.toContain('table-borderless');
+  });
+
+  it('should align the value cells to the top', () => {
+    const valueCells = fixture.debugElement.queryAll(By.css('td'))
+      .filter((td) => td.query(By.css('ds-metadata-render')));
+    expect(valueCells.length).toBe(4);
+    valueCells.forEach((td) => expect(td.nativeElement.classList).toContain('align-top'));
+  });
 });

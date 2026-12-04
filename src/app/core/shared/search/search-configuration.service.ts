@@ -302,19 +302,57 @@ export class SearchConfigurationService implements OnDestroy {
     );
   }
 
-  setPaginationId(paginationId): void {
+  /**
+   * Change the pagination id used by this service and optionally override the default pagination.
+   *
+   * @param paginationId        The new pagination id.
+   * @param defaultPagination   Optional default pagination overrides (e.g. `pageSize` and
+   *                            `pageSizeOptions`) to apply as the defaults when the related route
+   *                            parameters are not present. When not provided the existing defaults
+   *                            are kept.
+   */
+  setPaginationId(paginationId, defaultPagination?: Partial<PaginationComponentOptions>): void {
     if (isNotEmpty(paginationId)) {
       const currentValue: PaginatedSearchOptions = this.paginatedSearchOptions.getValue();
+      const paginationUpdate: Partial<PaginationComponentOptions> = Object.assign({ id: paginationId }, defaultPagination);
       const updatedValue: PaginatedSearchOptions = Object.assign(new PaginatedSearchOptions({}), currentValue, {
-        pagination: Object.assign({}, currentValue.pagination, {
-          id: paginationId,
-        }),
+        pagination: Object.assign(new PaginationComponentOptions(), currentValue.pagination, paginationUpdate),
       });
       // unsubscribe from subscription related to old pagination id
       this.unsubscribeFromSearchOptions(this.paginationID);
 
       // change to the new pagination id
       this.paginationID = paginationId;
+      this.paginatedSearchOptions.next(updatedValue);
+      this.setSearchSubscription(this.paginationID, this.paginatedSearchOptions.value);
+    }
+  }
+
+  /**
+   * Update the default pagination used by this service, keeping the current pagination id.
+   *
+   * This is used to apply a different default page size and/or page size options when the active
+   * search view mode changes (e.g. switching between the list and grid views). It re-seeds the
+   * {@link paginatedSearchOptions} defaults so that the pagination component picks up the new page
+   * size options, and it rebuilds the related subscriptions so the current pagination is
+   * recalculated against the new defaults.
+   *
+   * This method must never navigate: it reacts to a route change, and triggering a navigation from
+   * there cancels the in-flight navigation, which makes `@ngrx/router-store` restore the previous
+   * URL and leaves the page navigating back and forth indefinitely. The page size matching the new
+   * view mode is written to the route by `SearchComponent.changeViewMode`, as part of the same
+   * navigation that changes the `view` query parameter.
+   *
+   * @param defaultPagination   The default pagination overrides to apply (e.g. `pageSize` and
+   *                            `pageSizeOptions`).
+   */
+  updateDefaultPagination(defaultPagination: Partial<PaginationComponentOptions>): void {
+    if (hasValue(defaultPagination) && hasValue(this.paginatedSearchOptions)) {
+      const currentValue: PaginatedSearchOptions = this.paginatedSearchOptions.getValue();
+      const updatedValue: PaginatedSearchOptions = Object.assign(new PaginatedSearchOptions({}), currentValue, {
+        pagination: Object.assign(new PaginationComponentOptions(), currentValue.pagination, defaultPagination),
+      });
+      this.unsubscribeFromSearchOptions(this.paginationID);
       this.paginatedSearchOptions.next(updatedValue);
       this.setSearchSubscription(this.paginationID, this.paginatedSearchOptions.value);
     }
