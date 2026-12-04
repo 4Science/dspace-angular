@@ -48,7 +48,8 @@
         @if (inPlaceSearch && showViewModes) {
           <ds-view-mode-switch [viewModeList]="viewModeList"
                     [initViewMode]="initViewMode"
-          [inPlaceSearch]="inPlaceSearch"></ds-view-mode-switch>
+                    [disabled]="(searchInProgress$ | async) === true"
+          (changeViewMode)="changeViewMode($event)"></ds-view-mode-switch>
         }
         <button (click)="openSidebar()"
                 aria-controls="#search-body"
@@ -102,8 +103,9 @@
       [viewModeList]="viewModeList"
                        [initViewMode]="initViewMode"
       [showViewModes]="showViewModes"
+      [disableViewModes]="(searchInProgress$ | async) === true"
       (changeConfiguration)="changeContext($event.context)"
-    (changeViewMode)="changeViewMode()"></ds-search-sidebar>
+    (changeViewMode)="changeViewMode($event)"></ds-search-sidebar>
   }
   @if ((isXsOrSm$ | async)) {
     <ds-search-sidebar id="search-sidebar-sm"
@@ -120,9 +122,10 @@
       [viewModeList]="viewModeList"
                        [initViewMode]="initViewMode"
       [showViewModes]="showViewModes"
+      [disableViewModes]="(searchInProgress$ | async) === true"
       (toggleSidebar)="closeSidebar()"
       (changeConfiguration)="changeContext($event.context)"
-      (changeViewMode)="changeViewMode()">
+      (changeViewMode)="changeViewMode($event)">
     </ds-search-sidebar>
   }
 </ng-template>

@@ -1,7 +1,7 @@
 @if ((initialized | async)) {
   <div [class]="'table-container d-flex flex-column ' + valueStyle">
     <div class="table-responsive">
-      <table class='table table-borderless'>
+      <table class='table table-bordered'>
         <tr>
           @for (field of metadataGroup; track field) {
             <td class="table-light {{field.styleLabel}}">
@@ -12,7 +12,7 @@
         @for (index of componentsToBeRenderedMap.keys(); track index) {
           <tr>
             @for (mdg of componentsToBeRenderedMap.get(index); track mdg) {
-              <td>
+              <td class="align-top">
                 <ds-metadata-render class="w-100 auto-phrase"
                   [item]="item"
                   [field]="mdg.field"

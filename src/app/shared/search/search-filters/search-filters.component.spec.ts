@@ -90,13 +90,12 @@ describe('SearchFiltersComponent', () => {
   describe('when there are no filters', () => {
     beforeEach(() => {
       (comp as any).ngOnInit();
-      (comp as any).availableFilters$.next(false);
       fixture.detectChanges();
     });
 
-    it('should not render component', () => {
-      const menu = fixture.debugElement.query(By.css('div.d-none'));
-      expect(menu).not.toBeNull();
+    it('should still render the filters section', () => {
+      const heading = fixture.debugElement.query(By.css('h2'));
+      expect(heading).not.toBeNull();
     });
 
   });

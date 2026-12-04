@@ -1,4 +1,3 @@
-
 import {
   Component,
   EventEmitter,
@@ -7,11 +6,6 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import {
-  Router,
-  RouterLink,
-  RouterLinkActive,
-} from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -19,15 +13,20 @@ import { filter } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { SearchService } from '../../core/shared/search/search.service';
 import { ViewMode } from '../../core/shared/view-mode.model';
+import { BtnDisabledDirective } from '../btn-disabled.directive';
 import {
   isEmpty,
   isNotEmpty,
 } from '../empty.util';
 import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
-import { currentPath } from '../utils/route.utils';
 
 /**
  * Component to switch between list and grid views.
+ *
+ * It only reflects the active view mode and reports the one the user picks through
+ * {@link changeViewMode}. Applying it (updating the `view` query parameter, along with the page size
+ * configured for that view mode) is the responsibility of the parent search component, so a view
+ * mode change results in a single navigation.
  */
 @Component({
   selector: 'ds-view-mode-switch',
@@ -35,17 +34,11 @@ import { currentPath } from '../utils/route.utils';
   templateUrl: './view-mode-switch.component.html',
   imports: [
     BrowserOnlyPipe,
-    RouterLink,
-    RouterLinkActive,
+    BtnDisabledDirective,
     TranslateModule,
   ],
 })
 export class ViewModeSwitchComponent implements OnInit, OnDestroy {
-
-  /**
-   * True when the search component should show results on the current page
-   */
-  @Input() inPlaceSearch;
 
   /**
    * List of available view mode
@@ -56,6 +49,11 @@ export class ViewModeSwitchComponent implements OnInit, OnDestroy {
    * The initial view mode used to render the results, based on the preferred display view configuration.
    */
   @Input() initViewMode: ViewMode = ViewMode.ListElement;
+
+  /**
+   * Whether the view mode buttons are disabled (e.g. while the search results are being retrieved)
+   */
+  @Input() disabled = false;
 
   /**
    * The current view mode
@@ -78,7 +76,7 @@ export class ViewModeSwitchComponent implements OnInit, OnDestroy {
    */
   @Output() changeViewMode: EventEmitter<ViewMode> = new EventEmitter<ViewMode>();
 
-  constructor(private searchService: SearchService, private router: Router) {
+  constructor(private searchService: SearchService) {
   }
 
   /**
@@ -100,14 +98,14 @@ export class ViewModeSwitchComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Switch view modes
+   * Report the view mode the user picked, unless it is already the active one
    * @param viewMode The new view mode
    */
   switchViewTo(viewMode: ViewMode) {
-    if (viewMode !== this.currentMode) {
-      this.changeViewMode.emit(viewMode);
+    if (this.disabled || viewMode === this.currentMode) {
+      return;
     }
-    this.searchService.setViewMode(viewMode, this.getSearchLinkParts());
+    this.changeViewMode.emit(viewMode);
   }
 
   ngOnDestroy() {
@@ -122,26 +120,6 @@ export class ViewModeSwitchComponent implements OnInit, OnDestroy {
    */
   isToShow(viewMode: ViewMode) {
     return this.viewModeList && this.viewModeList.includes(viewMode);
-  }
-
-  /**
-   * @returns {string} The base path to the search page, or the current page when inPlaceSearch is true
-   */
-  public getSearchLink(): string {
-    if (this.inPlaceSearch) {
-      return currentPath(this.router);
-    }
-    return this.searchService.getSearchLink();
-  }
-
-  /**
-   * @returns {string[]} The base path to the search page, or the current page when inPlaceSearch is true, split in separate pieces
-   */
-  public getSearchLinkParts(): string[] {
-    if (this.searchService) {
-      return [];
-    }
-    return this.getSearchLink().split('/');
   }
 
 }
