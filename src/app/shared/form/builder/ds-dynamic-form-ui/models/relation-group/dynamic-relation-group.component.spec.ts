@@ -16,6 +16,7 @@ import {
   UntypedFormControl,
   UntypedFormGroup,
 } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {
   NgbModal,
@@ -389,6 +390,80 @@ describe('DsDynamicRelationGroupComponent test suite', () => {
 
       }));
 
+    });
+  });
+
+  describe('repeatable behaviour', () => {
+    beforeEach(() => {
+      spyOn(vocabularyService, 'findVocabularyById').and.returnValue(createSuccessfulRemoteDataObject$(vocabulary));
+    });
+
+    afterEach(() => {
+      groupFixture.destroy();
+      groupComp = null;
+    });
+
+    it('should show the add button when the group is non-repeatable and still empty', () => {
+      groupFixture = TestBed.createComponent(DsDynamicRelationGroupComponent);
+      debugElement = groupFixture.debugElement;
+      groupComp = groupFixture.componentInstance;
+      groupComp.group = FORM_GROUP_TEST_GROUP;
+      groupComp.model = new DynamicRelationGroupModel(FORM_GROUP_TEST_MODEL_CONFIG);
+      groupFixture.detectChanges();
+
+      expect(groupComp.canAddItems).toBe(true);
+      expect(debugElement.query(By.css('.ds-form-add-more'))).not.toBeNull();
+    });
+
+    it('should hide the add button when the group is non-repeatable and already has a value', () => {
+      groupFixture = TestBed.createComponent(DsDynamicRelationGroupComponent);
+      debugElement = groupFixture.debugElement;
+      groupComp = groupFixture.componentInstance;
+      groupComp.group = FORM_GROUP_TEST_GROUP;
+      groupComp.model = new DynamicRelationGroupModel(FORM_GROUP_TEST_MODEL_CONFIG);
+      groupComp.model.value = [{
+        'dc.contributor.author': new FormFieldMetadataValueObject('test author'),
+        'local.contributor.affiliation': new FormFieldMetadataValueObject('test affiliation'),
+      }] as any;
+      groupFixture.detectChanges();
+
+      expect(groupComp.canAddItems).toBe(false);
+      expect(debugElement.query(By.css('.ds-form-add-more'))).toBeNull();
+    });
+
+    it('should keep the add button when the group is repeatable and already has a value', () => {
+      groupFixture = TestBed.createComponent(DsDynamicRelationGroupComponent);
+      debugElement = groupFixture.debugElement;
+      groupComp = groupFixture.componentInstance;
+      groupComp.group = FORM_GROUP_TEST_GROUP;
+      groupComp.model = new DynamicRelationGroupModel({ ...FORM_GROUP_TEST_MODEL_CONFIG, repeatable: true });
+      groupComp.model.value = [{
+        'dc.contributor.author': new FormFieldMetadataValueObject('test author'),
+        'local.contributor.affiliation': new FormFieldMetadataValueObject('test affiliation'),
+      }] as any;
+      groupFixture.detectChanges();
+
+      expect(groupComp.canAddItems).toBe(true);
+      expect(debugElement.query(By.css('.ds-form-add-more'))).not.toBeNull();
+    });
+
+    it('should not open the add modal for a non-repeatable group that already has a value', () => {
+      groupFixture = TestBed.createComponent(DsDynamicRelationGroupComponent);
+      debugElement = groupFixture.debugElement;
+      groupComp = groupFixture.componentInstance;
+      groupComp.group = FORM_GROUP_TEST_GROUP;
+      groupComp.model = new DynamicRelationGroupModel(FORM_GROUP_TEST_MODEL_CONFIG);
+      groupComp.model.value = [{
+        'dc.contributor.author': new FormFieldMetadataValueObject('test author'),
+        'local.contributor.affiliation': new FormFieldMetadataValueObject('test affiliation'),
+      }] as any;
+      groupFixture.detectChanges();
+
+      const openSpy = spyOn((groupComp as any).modalService, 'open');
+      const modalRef = groupComp.openModal();
+
+      expect(modalRef).toBeNull();
+      expect(openSpy).not.toHaveBeenCalled();
     });
   });
 
