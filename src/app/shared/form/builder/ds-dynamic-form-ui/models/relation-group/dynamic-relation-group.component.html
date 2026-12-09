@@ -14,7 +14,7 @@
       [editable]="!model.readOnly"
       [showIcons]="true"
       (selected)="onChipSelected($event)"></ds-chips>
-    <button type="button" class="ds-form-add-more btn btn-link"
+    <button *ngIf="canAddItems" type="button" class="ds-form-add-more btn btn-link"
             title="{{'form.add' | translate}}"
             [dsBtnDisabled]="model.readOnly"
             (click)="openModal()">

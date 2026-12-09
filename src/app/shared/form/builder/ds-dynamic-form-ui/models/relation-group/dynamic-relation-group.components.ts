@@ -151,7 +151,14 @@ export class DsDynamicRelationGroupComponent extends DynamicFormControlComponent
     this.focus.emit(event);
   }
 
+  get canAddItems(): boolean {
+    return this.model.repeatable !== false || !this.chips?.hasItems();
+  }
+
   openModal(): NgbModalRef {
+    if (!this.selectedChipItem && !this.canAddItems) {
+      return null;
+    }
     const modalRef = this.modalService.open(DsDynamicRelationGroupModalComponent, {
       size: 'lg',
     });
