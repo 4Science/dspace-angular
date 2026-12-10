@@ -7,6 +7,9 @@
     <input type="checkbox" [checked]="true" class="my-1 align-self-baseline filter-checkbox" role="checkbox" tabindex="0"/>
     <span class="filter-value pl-1 break-facet">
         {{ 'search.filters.' + filterConfig.name + '.' + selectedValue.value | translate: {default: selectedValue.label} }}
+        @if (selectedValue.count !== undefined && selectedValue.count !== null) {
+          ({{ selectedValue.count }})
+        }
     </span>
   </label>
 </a>
