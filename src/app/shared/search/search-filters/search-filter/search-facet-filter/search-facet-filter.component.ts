@@ -199,6 +199,7 @@ export class SearchFacetFilterComponent implements OnInit, OnDestroy {
             .find((facetValue: FacetValue) => stripOperatorFromFilterValue(getFacetValueForType(facetValue, this.filterConfig)) === appliedValue.value);
           return (hasValue(fValue)) ? Object.assign(appliedValue, {
             label: fValue.label,
+            count: fValue.count,
           }) : appliedValue;
         });
       }),
