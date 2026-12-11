@@ -144,9 +144,9 @@ describe('TableComponent', () => {
 
   });
 
-  it('should render the table with borders', () => {
+  it('should render the table without borders', () => {
     const table = fixture.debugElement.query(By.css('table'));
-    expect(table.nativeElement.classList).toContain('table-bordered');
+    expect(table.nativeElement.classList).not.toContain('table-bordered');
     expect(table.nativeElement.classList).not.toContain('table-borderless');
   });
 
