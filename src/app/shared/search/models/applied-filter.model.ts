@@ -14,4 +14,9 @@ export class AppliedFilter {
   @autoserialize
     label: string;
 
+  /**
+   * The number of results for this value, taken from the matching facet value (not part of the REST response)
+   */
+  count?: number;
+
 }
