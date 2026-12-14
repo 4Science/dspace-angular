@@ -3,6 +3,17 @@
   margin-right: -0.75rem !important;
 }
 
+table {
+  --ds-metadata-group-table-column-min-width: 8rem;
+  table-layout: fixed;
+
+  @media screen and (max-width: map-get($grid-breakpoints, md)) {
+    min-width: calc(var(--ds-metadata-group-table-columns, 1) * var(--ds-metadata-group-table-column-min-width));
+  }
+}
+
+
 td {
   word-break: auto-phrase;
+  overflow-wrap: break-word;
 }

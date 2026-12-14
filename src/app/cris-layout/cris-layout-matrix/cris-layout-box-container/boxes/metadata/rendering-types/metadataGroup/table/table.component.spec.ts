@@ -123,19 +123,19 @@ describe('TableComponent', () => {
     const rowsFound = fixture.debugElement.queryAll(By.css('tr'));
     expect(rowsFound.length).toBe(3);
 
-    let rowFound = fixture.debugElement.query(By.css('tr:nth-child(1)'));
+    let rowFound = fixture.debugElement.query(By.css('thead tr:nth-child(1)'));
     let td = rowFound.query(By.css('td:nth-child(1)'));
     expect(td.nativeElement.textContent).toContain(mockField.metadataGroup.elements[0].label);
     td = rowFound.query(By.css('td:nth-child(2)'));
     expect(td.nativeElement.textContent).toContain(mockField.metadataGroup.elements[1].label);
 
-    rowFound = fixture.debugElement.query(By.css('tr:nth-child(2)'));
+    rowFound = fixture.debugElement.query(By.css('tbody tr:nth-child(1)'));
     td = rowFound.query(By.css('td:nth-child(1)'));
     expect(td.nativeElement.textContent).toContain(testItem.metadata[mockField.metadataGroup.elements[0].metadata][0].value);
     td = rowFound.query(By.css('td:nth-child(2)'));
     expect(td.nativeElement.textContent).toContain(testItem.metadata[mockField.metadataGroup.elements[1].metadata][0].value);
 
-    rowFound = fixture.debugElement.query(By.css('tr:nth-child(3)'));
+    rowFound = fixture.debugElement.query(By.css('tbody tr:nth-child(2)'));
     td = rowFound.query(By.css('td:nth-child(1)'));
     expect(td.nativeElement.textContent).toContain(testItem.metadata[mockField.metadataGroup.elements[0].metadata][1].value);
     td = rowFound.query(By.css('td:nth-child(2)'));
@@ -144,9 +144,9 @@ describe('TableComponent', () => {
 
   });
 
-  it('should render the table with borders', () => {
+  it('should render the table without borders', () => {
     const table = fixture.debugElement.query(By.css('table'));
-    expect(table.nativeElement.classList).toContain('table-bordered');
+    expect(table.nativeElement.classList).not.toContain('table-bordered');
     expect(table.nativeElement.classList).not.toContain('table-borderless');
   });
 

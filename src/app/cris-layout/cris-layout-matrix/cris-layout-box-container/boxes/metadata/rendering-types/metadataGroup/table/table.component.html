@@ -1,19 +1,23 @@
 <div *ngIf="(initialized | async)" [class]="'table-container d-flex flex-column ' + valueStyle">
   <div class="table-responsive">
-    <table class='table table-bordered'>
-      <tr>
-        <td *ngFor="let field of metadataGroup" class="table-light {{field.styleLabel}}">
-          <span [innerHTML]="getLabel(field)"></span>
-        </td>
-      </tr>
-      <tr *ngFor="let index of componentsToBeRenderedMap.keys();">
-        <td *ngFor="let mdg of componentsToBeRenderedMap.get(index)" class="align-top">
-          <ds-metadata-render class="w-100 auto-phrase"
-                              [item]="item"
-                              [field]="mdg.field"
-                              [metadataValue]="mdg.value"></ds-metadata-render>
-        </td>
-      </tr>
+    <table class='table' [style.--ds-metadata-group-table-columns]="metadataGroup.length">
+      <thead>
+        <tr>
+          <td *ngFor="let field of metadataGroup" class="table-light {{field.styleLabel}}">
+            <span [innerHTML]="getLabel(field)"></span>
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let index of componentsToBeRenderedMap.keys();">
+          <td *ngFor="let mdg of componentsToBeRenderedMap.get(index)" class="align-top">
+            <ds-metadata-render class="w-100 auto-phrase"
+                                [item]="item"
+                                [field]="mdg.field"
+                                [metadataValue]="mdg.value"></ds-metadata-render>
+          </td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </div>
