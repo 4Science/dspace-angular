@@ -66,17 +66,10 @@ const PAGE_SIZE_PARAM = 'size';
  * @param url the url to split
  */
 const splitUrlInParts = (url: string): string[] => {
-  // Compare link structure only, ignoring query params and hash fragments.
-  const normalizedUrl = url.split('?')[0].split('#')[0];
-  return normalizedUrl.split('/');
+  return url.split('?')
+    .map((part) => part.split('&'))
+    .reduce((combined, current) => [...combined, ...current]);
 };
-
-/**
- * Path segments for which the self link override should be skipped.
- */
-const SKIP_SELF_LINK_OVERRIDE: readonly string[] = [
-  'workspaceitems',
-];
 
 /**
  * Return true if two lists of url parts don't hold the same parts, ignoring their order
@@ -134,6 +127,23 @@ const selfLinkWarning = (requestedUrl: string, requestedUrlParts: string[], self
     return `The request for '${requestedUrl}' asked for a page of ${requestedSize} elements, but the REST API served ${servedSize}. Ask for at most ${MAX_PAGE_SIZE} elements`;
   }
   return `The response for '${requestedUrl}' has the self link '${selfLink}'. These don't match. This could mean there's an issue with the REST endpoint`;
+};
+
+/**
+ * Path segments for which the self link override should be skipped.
+ */
+const SKIP_SELF_LINK_OVERRIDE: readonly string[] = [
+  'workspaceitems',
+];
+
+/**
+ * Return true if the path of the url holds a segment for which the self link override should be skipped
+ *
+ * @param url the url to check
+ */
+const skipSelfLinkOverride = (url: string): boolean => {
+  const path = url.split('?')[0].split('#')[0];
+  return path.split('/').some((segment: string) => SKIP_SELF_LINK_OVERRIDE.includes(segment));
 };
 
 @Injectable({ providedIn: 'root' })
@@ -241,7 +251,7 @@ export class DspaceRestResponseParsingService implements ResponseParsingService 
         const selfLink = response.payload._links.self.href;
         const expected = splitUrlInParts(urlWithoutEmbedParams);
         const actual = splitUrlInParts(selfLink);
-        if (expected[0] === actual[0] && urlPartsDiffer(expected, actual)) {
+        if (expected[0] === actual[0] && !skipSelfLinkOverride(urlWithoutEmbedParams) && urlPartsDiffer(expected, actual)) {
           // the self link is normalized either way, only the warning is conditional
           const warning = selfLinkWarning(urlWithoutEmbedParams, expected, selfLink);
           if (hasValue(warning)) {

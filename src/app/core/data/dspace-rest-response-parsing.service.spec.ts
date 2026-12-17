@@ -245,6 +245,15 @@ describe('DspaceRestResponseParsingService', () => {
         expect(response.payload._links.self.href).toBe('https://rest.api/core/items/eba1c085?size=5');
       });
 
+      it('should not replace the self link when the request path holds a segment in SKIP_SELF_LINK_OVERRIDE', () => {
+        const request = requestFor('https://rest.api/submission/workspaceitems/search/item?uuid=eba1c085');
+        const response = service.callEnsureSelfLink(request,
+          responseWithSelfLink('https://rest.api/submission/workspaceitems/123'));
+
+        expect(console.warn).not.toHaveBeenCalled();
+        expect(response.payload._links.self.href).toBe('https://rest.api/submission/workspaceitems/123');
+      });
+
       it('should leave non-GET requests alone', () => {
         const request = new PostRequest('c4f0b1b7-3ffa-4b1a-9f5f-8bd6b1c4de71', 'https://rest.api/core/items/eba1c085/bundles?size=5');
         const response = service.callEnsureSelfLink(request,
