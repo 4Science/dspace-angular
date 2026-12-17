@@ -26,6 +26,7 @@ import { signpostingLinksResolver } from './simple/link-resolver/signposting-lin
 import { ThemedItemPageComponent } from './simple/themed-item-page.component';
 import { versionResolver } from './version-page/version.resolver';
 import { VersionPageComponent } from './version-page/version-page/version-page.component';
+import { ThemedPageNotFoundComponent } from '../pagenotfound/themed-pagenotfound.component';
 
 export const ROUTES: Route[] = [
   {
@@ -119,5 +120,12 @@ export const ROUTES: Route[] = [
       showSocialButtons: true,
     },
   },
-
+  {
+    path: '',
+    component: ThemedPageNotFoundComponent,
+    pathMatch: 'full',
+    data: {
+      title: '404.page-not-found',
+    },
+  },
 ];
