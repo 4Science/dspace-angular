@@ -11,6 +11,7 @@ export class UIServerConfig extends ServerConfig {
     max: number;
   };
 
-  // Trust X-FORWARDED-* headers from proxies
-  useProxies: boolean;
+  // Trust X-FORWARDED-* headers from proxies: true (every proxy), false (none), or the number of proxies in front
+  // of the server (see toTrustProxySetting() in config.util.ts)
+  useProxies: boolean | number;
 }
