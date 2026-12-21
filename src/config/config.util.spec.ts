@@ -1,5 +1,8 @@
 import { environment } from '../environments/environment.production';
-import { extendEnvironmentWithAppConfig } from './config.util';
+import {
+  extendEnvironmentWithAppConfig,
+  toTrustProxySetting,
+} from './config.util';
 import { DefaultAppConfig } from './default-app-config';
 import { HandleThemeConfig } from './theme.config';
 
@@ -68,6 +71,42 @@ describe('Config Util', () => {
       expect(environment.themes[0].name).toEqual('dspace');
       expect(environment.themes[1].name).toEqual(customTheme.name);
       expect((environment.themes[1] as HandleThemeConfig).handle).toEqual(customTheme.handle);
+    });
+  });
+
+  describe('toTrustProxySetting', () => {
+
+    beforeEach(() => {
+      spyOn(console, 'warn');
+    });
+
+    it('should keep a boolean', () => {
+      expect(toTrustProxySetting(true)).toBeTrue();
+      expect(toTrustProxySetting(false)).toBeFalse();
+    });
+
+    it('should keep a number of proxies', () => {
+      expect(toTrustProxySetting(2)).toBe(2);
+      expect(toTrustProxySetting(0)).toBe(0);
+    });
+
+    it('should read a string as a number of proxies or as a boolean', () => {
+      expect(toTrustProxySetting('2')).toBe(2);
+      expect(toTrustProxySetting(' 3 ')).toBe(3);
+      expect(toTrustProxySetting('1')).toBe(1);
+      expect(toTrustProxySetting('true')).toBeTrue();
+      expect(toTrustProxySetting('FALSE')).toBeFalse();
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it('should trust no proxy for an invalid value', () => {
+      expect(toTrustProxySetting(-1)).toBeFalse();
+      expect(toTrustProxySetting(1.5)).toBeFalse();
+      expect(toTrustProxySetting('two')).toBeFalse();
+      expect(toTrustProxySetting('10.0.0.0/8')).toBeFalse();
+      expect(toTrustProxySetting(undefined)).toBeFalse();
+      expect(toTrustProxySetting(null)).toBeFalse();
+      expect(console.warn).toHaveBeenCalledTimes(6);
     });
   });
 });
