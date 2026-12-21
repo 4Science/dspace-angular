@@ -26,7 +26,9 @@ export class ForwardClientIpInterceptor implements HttpInterceptor {
    * @param next
    */
   intercept(httpRequest: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    const clientIp = this.req.get('x-forwarded-for') || this.req.connection.remoteAddress;
+    // The header is forwarded as it is (not just the client address): the REST API resolves the client address
+    // from it, counting the proxies in front of it (proxies.trusted.hops), so it needs every entry
+    const clientIp = this.req.get('x-forwarded-for') || this.req.socket?.remoteAddress;
     const headers = { 'X-Forwarded-For': clientIp };
 
     // if the request has a user-agent retain it

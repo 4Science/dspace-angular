@@ -75,7 +75,8 @@ export class DefaultAppConfig implements AppConfig {
       max: 500, // limit each IP to 500 requests per windowMs
     },
 
-    // Trust X-FORWARDED-* headers from proxies
+    // Trust X-FORWARDED-* headers from proxies: true (every proxy), false (none), or the number of proxies in front
+    // of the server, which prevents clients from choosing their address (see toTrustProxySetting() in config.util.ts)
     useProxies: true,
   };
 
