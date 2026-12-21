@@ -19,7 +19,10 @@ ui:
   rateLimiter:
     windowMs: 60000 # 1 minute
     max: 500 # limit each IP to 500 requests per windowMs
-  # Trust X-FORWARDED-* headers from proxies (default = true)
+  # Trust X-FORWARDED-* headers from proxies: true (default, every proxy), false (none), or the number of
+  # proxies in front of this server (e.g. 1 for Apache or Nginx, 2 for CDN + load balancer). A number prevents
+  # clients from choosing their address (e.g. to get around the rateLimiter) if the server is only reachable
+  # through those proxies. Use the same number as "proxies.trusted.hops" in the REST API.
   useProxies: true
 
 # Angular Server Side Rendering (SSR) settings
