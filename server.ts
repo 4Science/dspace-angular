@@ -48,7 +48,10 @@ import {
   APP_CONFIG,
   AppConfig,
 } from './src/config/app-config.interface';
-import { extendEnvironmentWithAppConfig } from './src/config/config.util';
+import {
+  extendEnvironmentWithAppConfig,
+  toTrustProxySetting,
+} from './src/config/config.util';
 import { ServerHashedFileMapping } from './src/modules/dynamic-hash/hashed-file-mapping.server';
 import { logStartupMessage } from './startup-message';
 import { TOKENITEM } from './src/app/core/auth/models/auth-token-info.model';
@@ -103,9 +106,11 @@ export function app() {
    */
   const server = express();
 
-  // Tell Express to trust X-FORWARDED-* headers from proxies
+  // Tell Express to trust X-FORWARDED-* headers from proxies. The client address (req.ip, used e.g. by the rate
+  // limiter) is the left-most X-Forwarded-For entry, which any client can choose, unless the number of proxies is
+  // configured (ui.useProxies, see toTrustProxySetting() in config.util.ts).
   // See https://expressjs.com/en/guide/behind-proxies.html
-  server.set('trust proxy', environment.ui.useProxies);
+  server.set('trust proxy', toTrustProxySetting(environment.ui.useProxies));
 
   /*
    * If production mode is enabled in the environment file:
