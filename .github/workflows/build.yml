@@ -33,7 +33,9 @@ jobs:
       DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
       # When Chrome version is specified, we pin to a specific version of Chrome
       # Comment this out to use the latest release
-      #CHROME_VERSION: "116.0.5845.187-1"
+      # Pinned to 157: Cypress 13.x crashes with "* is not a valid URL" on Chrome 158+
+      # (fixed only in Cypress 15.21.2 / 16.3.0). Remove the pin after upgrading Cypress.
+      CHROME_VERSION: "157.0.8103.78-1"
       # Bump Node heap size (OOM in CI after upgrading to Angular 15)
       NODE_OPTIONS: '--max-old-space-size=4096'
       # Project name to use when running "docker compose" prior to e2e tests
@@ -132,6 +134,7 @@ jobs:
       # and load assetstore from a cached copy
       - name: Start DSpace REST Backend via Docker (for e2e tests)
         run: |
+          docker compose -f ./docker/docker-compose-ci.yml up -d --wait --wait-timeout 300 dspacedb
           docker compose -f ./docker/docker-compose-ci.yml -f ./docker/cli.yml -f ./docker/cli.assetstore.yml up dspace-cli
           docker container ls
 
