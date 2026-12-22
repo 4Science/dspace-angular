@@ -43,6 +43,7 @@ import { enableProdMode } from '@angular/core';
 import { environment } from './src/environments/environment';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { hasValue } from './src/app/shared/empty.util';
+import { getClientIpFromHeader } from './src/app/core/forward-client-ip/client-ip-header';
 import { UIServerConfig } from './src/config/ui-server-config.interface';
 import bootstrap from './src/main.server';
 import { buildAppConfig } from './src/config/config.server';
@@ -204,9 +205,16 @@ export function app() {
    */
   if (hasValue((environment.ui as UIServerConfig).rateLimiter)) {
     const RateLimit = require('express-rate-limit');
+    const clientIpHeader = (environment.ui as UIServerConfig).clientIpHeader;
     const limiter = new RateLimit({
       windowMs: (environment.ui as UIServerConfig).rateLimiter.windowMs,
       max: (environment.ui as UIServerConfig).rateLimiter.max,
+      // When the CDN sets the address of the client in a header, count the requests per that address: the address
+      // from X-Forwarded-For (req.ip) depends on the number of proxies. Without a valid header the address of the
+      // connection is used, as the header is missing when the CDN was bypassed.
+      ...(hasValue(clientIpHeader) ? {
+        keyGenerator: (req) => getClientIpFromHeader(req.headers[clientIpHeader.toLowerCase()]) ?? req.socket.remoteAddress,
+      } : {}),
     });
     server.use(limiter);
   }

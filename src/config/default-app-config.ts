@@ -78,6 +78,10 @@ export class DefaultAppConfig implements AppConfig {
     // Trust X-FORWARDED-* headers from proxies: true (every proxy), false (none), or the number of proxies in front
     // of the server, which prevents clients from choosing their address (see toTrustProxySetting() in config.util.ts)
     useProxies: true,
+
+    // Name of the header in which the CDN in front of the server sets the address of the client, e.g.
+    // CloudFront-Viewer-Address (AWS CloudFront). Empty: the address is taken from X-Forwarded-For (see useProxies)
+    clientIpHeader: '',
   };
 
   // The REST API server settings
