@@ -81,13 +81,12 @@ definitions:
           name: cypress/browsers:node-22.21.0-chrome-141.0.7390.107-1-ff-144.0-edge-141.0.3537.92-1
           run-as-user: 1000
         size: 4x
-        caches:
-          - node-2025-02-x
         script:
+          - export NODE_OPTIONS="--max-old-space-size=4096"
           - npm run build:lint
           - npm run ng-high-memory -- lint --quiet
           - npm run check-circ-deps
-          - npm run test:headless
+          - npm run test:headless:ci
         artifacts:
           - .next/**
           - .cache/**

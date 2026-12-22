@@ -35,7 +35,8 @@ services:
       LOGGING_CONFIG: /dspace/config/log4j2-container.xml
     image: "${DOCKER_REGISTRY:-docker.io}/${DOCKER_OWNER:-4science}/dspace-cris:${DSPACE_VER:-dspace-cris-2025_02_x}-test"
     depends_on:
-      - dspacedb
+      dspacedb:
+        condition: service_healthy
     networks:
       - dspacenet
     ports:
@@ -82,6 +83,13 @@ services:
     volumes:
       # Keep Postgres data directory between reboots
       - pgdata:/pgdata
+    # Wait until Postgres accepts TCP connections, so the backend and the CLI don't start before the DB is ready
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U dspace -d dspace"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 10s
   # DSpace Solr container
   dspacesolr:
     container_name: dspacesolr
