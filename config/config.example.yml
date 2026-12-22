@@ -24,6 +24,11 @@ ui:
   # clients from choosing their address (e.g. to get around the rateLimiter) if the server is only reachable
   # through those proxies. Use the same number as "proxies.trusted.hops" in the REST API.
   useProxies: true
+  # Name of the header in which the CDN in front of the server sets the address of the client, e.g.
+  # CloudFront-Viewer-Address (AWS CloudFront) or CF-Connecting-IP (Cloudflare). A client cannot forge it, whatever
+  # the number of proxies. The rateLimiter then counts per this address, and the header is forwarded to the REST API
+  # ("proxies.trusted.client_ip_header", same name). Empty (default): the address comes from X-Forwarded-For.
+  clientIpHeader: ''
 
 # Angular Server Side Rendering (SSR) settings
 ssr:
