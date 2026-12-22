@@ -97,7 +97,12 @@ const IIIF_ALLOWED_ORIGINS = environment.rest.allowedOrigins || [];
 (_window as any).screen = { deviceXDPI: 0, logicalXDPI: 0 };
 (global as any).window = _window;
 (global as any).document = _window.document;
-(global as any).navigator = _window.navigator;
+// NOTE: since Node 21 'globalThis.navigator' is a getter-only property, so a plain assignment throws a TypeError
+Object.defineProperty(global, 'navigator', {
+  value: _window.navigator,
+  writable: true,
+  configurable: true,
+});
 
 // The Express app is exported so that it can be used by serverless Functions.
 export function app() {
