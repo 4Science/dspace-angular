@@ -234,6 +234,9 @@ export const buildAppConfig = (destConfigPath?: string): AppConfig => {
   appConfig.ui.port = isNotEmpty(ENV('PORT', true)) ? getNumberFromString(ENV('PORT', true)) : appConfig.ui.port;
   appConfig.ui.nameSpace = isNotEmpty(ENV('NAMESPACE', true)) ? ENV('NAMESPACE', true) : appConfig.ui.nameSpace;
   appConfig.ui.ssl = isNotEmpty(ENV('SSL', true)) ? getBooleanFromString(ENV('SSL', true)) : appConfig.ui.ssl;
+  // An empty clientIpHeader is not read by overrideWithEnvironment()
+  appConfig.ui.clientIpHeader = isNotEmpty(ENV('UI_CLIENTIPHEADER', true))
+    ? ENV('UI_CLIENTIPHEADER', true) : appConfig.ui.clientIpHeader;
   // useProxies may be a number of proxies, which overrideWithEnvironment() would read as a boolean
   appConfig.ui.useProxies = isNotEmpty(ENV('UI_USEPROXIES', true))
     ? toTrustProxySetting(ENV('UI_USEPROXIES', true)) : appConfig.ui.useProxies;
