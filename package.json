@@ -77,12 +77,6 @@
       "@angular/common": "^20.3.12",
       "@angular/core": "^20.3.12"
     },
-    "@ng-bootstrap/ng-bootstrap": {
-      "@angular/common": "^20.3.12",
-      "@angular/core": "^20.3.12",
-      "@angular/forms": "^20.3.12",
-      "@angular/localize": "^20.3.12"
-    },
     "@ng-dynamic-forms/core": {
       "@angular/common": "^20.3.12",
       "@angular/core": "^20.3.12",
@@ -96,7 +90,11 @@
     "@nicky-lenaers/ngx-scroll-to": {
       "@angular/common": "^20.3.12",
       "@angular/core": "^20.3.12"
-    }
+    },
+    "@angular/common": "$@angular/common",
+    "@angular/core": "$@angular/core",
+    "@angular/forms": "$@angular/forms",
+    "@angular/localize": "$@angular/localize"
   },
   "resolutions": {
     "html-to-docx": "~1.4.0",
