@@ -103,11 +103,12 @@ services:
      # Keep Postgres data directory between reboots
     - pgdata:/pgdata
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dspace"]
-      interval: 15s
+      # Check over TCP, so that we wait until Postgres accepts network connections
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U dspace -d dspace"]
+      interval: 5s
       timeout: 5s
-      retries: 10
-      start_period: 30s
+      retries: 60
+      start_period: 10s
   # DSpace Solr container
   dspacesolr:
     container_name: dspacesolr
