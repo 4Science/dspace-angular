@@ -81,6 +81,7 @@ definitions:
         caches:
           - node-dsc-2024-02-x
         script:
+          - export NODE_OPTIONS="--max-old-space-size=4096"
           - yarn build:lint
           - npm run ng-high-memory -- lint --quiet
           - yarn run check-circ-deps
