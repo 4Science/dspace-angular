@@ -87,7 +87,7 @@ definitions:
           - npm run build:lint
           - npm run ng-high-memory -- lint --quiet
           - npm run check-circ-deps
-          - npm run test:headless
+          - npm run test:headless:ci
         artifacts:
           - .next/**
           - .cache/**

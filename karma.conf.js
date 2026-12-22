@@ -35,6 +35,15 @@ module.exports = function (config) {
     logLevel: config.LOG_INFO,
     autoWatch: true,
     browsers: ['Chrome'],
+    customLaunchers: {
+      // For CI containers (npm run test:headless:ci). Chrome's sandbox needs user/PID namespaces, which the
+      // Bitbucket runner's container does not allow ("Failed to move to new namespace ... Operation not permitted").
+      // The tests run trusted code only, so running without the sandbox is acceptable there.
+      ChromeHeadlessCI: {
+        base: 'ChromeHeadless',
+        flags: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
+      },
+    },
     singleRun: false,
     restartOnFileChange: true
   });
