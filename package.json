@@ -25,6 +25,7 @@
     "test": "ng test --source-map=true --watch=false --configuration test",
     "test:watch": "ng test --source-map=true --watch=true --configuration test",
     "test:headless": "ng test --source-map=true --watch=false --configuration test --browsers=ChromeHeadless --code-coverage",
+    "test:headless:ci": "ng test --source-map=true --watch=false --configuration test --browsers=ChromeHeadlessCI --code-coverage",
     "test:lint": "npm run build:lint && npm run test:lint:nobuild",
     "test:lint:nobuild": "jasmine --config=lint/jasmine.json",
     "lint": "npm run build:lint && npm run lint:nobuild",
