@@ -41,6 +41,7 @@ import { enableProdMode } from '@angular/core';
 import { environment } from './src/environments/environment';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { hasValue } from './src/app/shared/empty.util';
+import { getClientIpFromHeader } from './src/app/core/forward-client-ip/client-ip-header';
 import { UIServerConfig } from './src/config/ui-server-config.interface';
 import bootstrap from './src/main.server';
 import { buildAppConfig } from './src/config/config.server';
@@ -48,7 +49,10 @@ import {
   APP_CONFIG,
   AppConfig,
 } from './src/config/app-config.interface';
-import { extendEnvironmentWithAppConfig } from './src/config/config.util';
+import {
+  extendEnvironmentWithAppConfig,
+  toTrustProxySetting,
+} from './src/config/config.util';
 import { logStartupMessage } from './startup-message';
 import { TOKENITEM } from './src/app/core/auth/models/auth-token-info.model';
 import { CommonEngine } from '@angular/ssr/node';
@@ -98,9 +102,11 @@ export function app() {
    */
   const server = express();
 
-  // Tell Express to trust X-FORWARDED-* headers from proxies
+  // Tell Express to trust X-FORWARDED-* headers from proxies. The client address (req.ip, used e.g. by the rate
+  // limiter) is the left-most X-Forwarded-For entry, which any client can choose, unless the number of proxies is
+  // configured (ui.useProxies, see toTrustProxySetting() in config.util.ts).
   // See https://expressjs.com/en/guide/behind-proxies.html
-  server.set('trust proxy', environment.ui.useProxies);
+  server.set('trust proxy', toTrustProxySetting(environment.ui.useProxies));
 
   /*
    * If production mode is enabled in the environment file:
@@ -183,9 +189,16 @@ export function app() {
    */
   if (hasValue((environment.ui as UIServerConfig).rateLimiter)) {
     const RateLimit = require('express-rate-limit');
+    const clientIpHeader = (environment.ui as UIServerConfig).clientIpHeader;
     const limiter = new RateLimit({
       windowMs: (environment.ui as UIServerConfig).rateLimiter.windowMs,
       max: (environment.ui as UIServerConfig).rateLimiter.max,
+      // When the CDN sets the address of the client in a header, count the requests per that address: the address
+      // from X-Forwarded-For (req.ip) depends on the number of proxies. Without a valid header the address of the
+      // connection is used, as the header is missing when the CDN was bypassed.
+      ...(hasValue(clientIpHeader) ? {
+        keyGenerator: (req) => getClientIpFromHeader(req.headers[clientIpHeader.toLowerCase()]) ?? req.socket.remoteAddress,
+      } : {}),
     });
     server.use(limiter);
   }
