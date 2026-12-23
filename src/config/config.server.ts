@@ -15,7 +15,10 @@ import { join } from 'path';
 import { isNotEmpty } from '../app/shared/empty.util';
 import { AppConfig } from './app-config.interface';
 import { Config } from './config.interface';
-import { mergeConfig } from './config.util';
+import {
+  mergeConfig,
+  toTrustProxySetting,
+} from './config.util';
 import { DefaultAppConfig } from './default-app-config';
 import { ServerConfig } from './server-config.interface';
 
@@ -230,6 +233,12 @@ export const buildAppConfig = (destConfigPath?: string): AppConfig => {
   appConfig.ui.port = isNotEmpty(ENV('PORT', true)) ? getNumberFromString(ENV('PORT', true)) : appConfig.ui.port;
   appConfig.ui.nameSpace = isNotEmpty(ENV('NAMESPACE', true)) ? ENV('NAMESPACE', true) : appConfig.ui.nameSpace;
   appConfig.ui.ssl = isNotEmpty(ENV('SSL', true)) ? getBooleanFromString(ENV('SSL', true)) : appConfig.ui.ssl;
+  // An empty clientIpHeader is not read by overrideWithEnvironment()
+  appConfig.ui.clientIpHeader = isNotEmpty(ENV('UI_CLIENTIPHEADER', true))
+    ? ENV('UI_CLIENTIPHEADER', true) : appConfig.ui.clientIpHeader;
+  // useProxies may be a number of proxies, which overrideWithEnvironment() would read as a boolean
+  appConfig.ui.useProxies = isNotEmpty(ENV('UI_USEPROXIES', true))
+    ? toTrustProxySetting(ENV('UI_USEPROXIES', true)) : appConfig.ui.useProxies;
 
   // apply existing non convention REST environment variables
   appConfig.rest.host = isNotEmpty(ENV('REST_HOST', true)) ? ENV('REST_HOST', true) : appConfig.rest.host;
