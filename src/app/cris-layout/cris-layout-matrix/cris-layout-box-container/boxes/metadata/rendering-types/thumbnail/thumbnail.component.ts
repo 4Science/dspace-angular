@@ -27,9 +27,9 @@ import {
   isEmpty,
   isNotEmpty,
 } from '../../../../../../../shared/empty.util';
+import { ThemedLoadingComponent } from '../../../../../../../shared/loading/themed-loading.component';
 import { ThemedThumbnailComponent } from '../../../../../../../thumbnail/themed-thumbnail.component';
 import { BitstreamRenderingModelComponent } from '../bitstream-rendering-model';
-import { ThemedLoadingComponent } from "../../../../../../../shared/loading/themed-loading.component";
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector, dspace-angular-ts/themed-component-selectors

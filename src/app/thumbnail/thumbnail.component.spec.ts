@@ -364,8 +364,8 @@ describe('ThumbnailComponent', () => {
         });
 
         it('should keep loading without falling back to the default image or placeholder', () => {
-          expect(comp.isLoading$.getValue()).toBeTrue();
-          expect(comp.src$.getValue()).toBeUndefined();
+          expect(comp.isLoading()).toBeTrue();
+          expect(comp.src()).toBeUndefined();
           expect(fixture.debugElement.query(By.css('div.thumbnail-placeholder'))).toBeFalsy();
         });
       });
