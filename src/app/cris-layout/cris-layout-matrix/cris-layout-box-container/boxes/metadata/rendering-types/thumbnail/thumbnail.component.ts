@@ -30,6 +30,7 @@ import {
   isEmpty,
   isNotEmpty,
 } from '../../../../../../../shared/empty.util';
+import { ThemedLoadingComponent } from '../../../../../../../shared/loading/themed-loading.component';
 import { ThemedThumbnailComponent } from '../../../../../../../thumbnail/themed-thumbnail.component';
 import { BitstreamRenderingModelComponent } from '../bitstream-rendering-model';
 
@@ -41,6 +42,7 @@ import { BitstreamRenderingModelComponent } from '../bitstream-rendering-model';
   standalone: true,
   imports: [
     ThemedThumbnailComponent,
+    ThemedLoadingComponent,
     AsyncPipe,
     NgIf,
   ],
@@ -58,9 +60,11 @@ export class ThumbnailRenderingComponent extends BitstreamRenderingModelComponen
   thumbnail$: BehaviorSubject<Bitstream> = new BehaviorSubject<Bitstream>(null);
 
   /**
-   * Default image to be shown in the thumbnail
+   * Default image to be shown in the thumbnail.
+   * Resolved once together with the thumbnail, so that ds-thumbnail receives both values at the same time
+   * and doesn't render the HTML placeholder before the default image is known.
    */
-  default$: Observable<string>;
+  default$: BehaviorSubject<string> = new BehaviorSubject<string>(null);
 
   /**
    * Item rendering initialization state
@@ -88,38 +92,43 @@ export class ThumbnailRenderingComponent extends BitstreamRenderingModelComponen
    */
   ngOnInit(): void {
     const eType = this.item.firstMetadataValue('dspace.entity.type');
-    this.default$ = getDefaultImageUrlByEntityType(eType);
 
     combineLatest([
-      this.default$,
-      this.getBitstreamsByItem(),
-    ]).pipe(
-      map(([_, bitstreamList]: [string, PaginatedList<Bitstream>]) => bitstreamList.page),
-      switchMap((filteredBitstreams: Bitstream[]) => {
-        if (filteredBitstreams.length > 0) {
-          if (isEmpty(filteredBitstreams[0].thumbnail)) {
-            return observableOf(null);
-          } else {
-            return filteredBitstreams[0].thumbnail.pipe(
-              getFirstCompletedRemoteData(),
-              map((thumbnailRD) => {
-                if (thumbnailRD.hasSucceeded && isNotEmpty(thumbnailRD.payload)) {
-                  return thumbnailRD.payload;
-                } else {
-                  return null;
-                }
-              }),
-            );
-          }
-        } else {
-          return observableOf(null);
-        }
-      }),
-    ).subscribe((thumbnail: Bitstream) => {
+      getDefaultImageUrlByEntityType(eType),
+      this.getBitstreamsByItem().pipe(
+        map((bitstreamList: PaginatedList<Bitstream>) => bitstreamList.page),
+        switchMap((filteredBitstreams: Bitstream[]) => this.getThumbnail(filteredBitstreams)),
+      ),
+    ]).subscribe(([defaultImage, thumbnail]: [string, Bitstream]) => {
+      this.default$.next(defaultImage);
       if (isNotEmpty(thumbnail)) {
         this.thumbnail$.next(thumbnail);
       }
       this.initialized.next(true);
     });
+  }
+
+  /**
+   * Retrieve the thumbnail of the first bitstream, if any
+   */
+  private getThumbnail(filteredBitstreams: Bitstream[]): Observable<Bitstream> {
+    if (filteredBitstreams.length > 0) {
+      if (isEmpty(filteredBitstreams[0].thumbnail)) {
+        return observableOf(null);
+      } else {
+        return filteredBitstreams[0].thumbnail.pipe(
+          getFirstCompletedRemoteData(),
+          map((thumbnailRD) => {
+            if (thumbnailRD.hasSucceeded && isNotEmpty(thumbnailRD.payload)) {
+              return thumbnailRD.payload;
+            } else {
+              return null;
+            }
+          }),
+        );
+      }
+    } else {
+      return observableOf(null);
+    }
   }
 }

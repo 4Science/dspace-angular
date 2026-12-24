@@ -13,12 +13,16 @@ import {
   TranslateLoader,
   TranslateModule,
 } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import {
+  of,
+  Subject,
+} from 'rxjs';
 
 import { BitstreamDataService } from '../../../../../../../core/data/bitstream-data.service';
 import { ConfigurationDataService } from '../../../../../../../core/data/configuration-data.service';
 import { AuthorizationDataService } from '../../../../../../../core/data/feature-authorization/authorization-data.service';
 import { Item } from '../../../../../../../core/shared/item.model';
+import { ThemedLoadingComponent } from '../../../../../../../shared/loading/themed-loading.component';
 import {
   bitstreamOrignialWithMetadata,
   bitstreamWithoutThumbnail,
@@ -133,6 +137,7 @@ describe('', () => {
           remove: {
             imports: [
               ThemedThumbnailComponent,
+              ThemedLoadingComponent,
             ],
           },
         });
@@ -153,6 +158,31 @@ describe('', () => {
 
     it('findByItem should have been called', () => {
       expect(mockBitstreamDataService.findByItem).toHaveBeenCalled();
+    });
+
+    describe('While the bitstreams are being retrieved', () => {
+      let bitstreams$: Subject<any>;
+
+      beforeEach(() => {
+        bitstreams$ = new Subject();
+        spyOn(component, 'getBitstreamsByItem').and.returnValue(bitstreams$);
+        component.initialized.next(false);
+        component.ngOnInit();
+        fixture.detectChanges();
+      });
+
+      it('should show the loading animation instead of the thumbnail', () => {
+        expect(fixture.debugElement.query(By.css('[data-test="thumbnail-loading"]'))).toBeTruthy();
+        expect(fixture.debugElement.query(By.css('[data-test="thumbnail"]'))).toBeFalsy();
+      });
+
+      it('should render the thumbnail with the default image once everything is resolved', () => {
+        bitstreams$.next(createPaginatedList([]));
+        fixture.detectChanges();
+        expect(fixture.debugElement.query(By.css('[data-test="thumbnail-loading"]'))).toBeFalsy();
+        expect(fixture.debugElement.query(By.css('[data-test="thumbnail"]'))).toBeTruthy();
+        expect(component.default$.getValue()).toBe('assets/images/file-placeholder.svg');
+      });
     });
 
     describe('When bitstreams are empty', () => {
@@ -231,6 +261,7 @@ describe('', () => {
           remove: {
             imports: [
               ThemedThumbnailComponent,
+              ThemedLoadingComponent,
             ],
           },
         });

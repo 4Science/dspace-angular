@@ -1,4 +1,7 @@
-<ds-thumbnail *ngIf="(initialized | async)" data-test="thumbnail"
+<ds-thumbnail *ngIf="(initialized | async); else loading" data-test="thumbnail"
               [thumbnail]="thumbnail$ | async"
               [defaultImage]="default$ | async">
 </ds-thumbnail>
+<ng-template #loading>
+  <ds-loading [spinner]="true" data-test="thumbnail-loading"></ds-loading>
+</ng-template>
