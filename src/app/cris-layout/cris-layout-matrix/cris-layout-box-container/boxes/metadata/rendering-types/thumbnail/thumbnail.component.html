@@ -3,4 +3,6 @@
     [thumbnail]="thumbnail$ | async"
     [defaultImage]="default$ | async">
   </ds-thumbnail>
+} @else {
+  <ds-loading [spinner]="true" data-test="thumbnail-loading"></ds-loading>
 }
