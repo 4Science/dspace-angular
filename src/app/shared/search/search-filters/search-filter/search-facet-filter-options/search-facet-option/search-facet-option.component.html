@@ -1,16 +1,32 @@
 @if (isVisible | async) {
-  <a class="d-flex flex-row"
-    [tabIndex]="-1"
-    [routerLink]="[searchLink]"
-    [queryParams]="addQueryParams$ | async"
-    (click)="announceFilter();"
-    rel="nofollow">
-    <label class="mb-0 d-flex w-100">
-      <input type="checkbox" [checked]="false" class="my-1 align-self-stretch filter-checkbox" role="checkbox" tabindex="0"/>
-      <span class="w-100 ps-1 break-facet">
-        <span class="float-end badge bg-secondary rounded-pill mt-1 ms-1">{{filterValue.count | dsShortNumber}}</span>
-        {{  labelTranslation | dsCapitalize }}
-      </span>
-    </label>
-  </a>
+  @if (disabled) {
+    <div class="d-flex flex-row disabled-facet"
+      [ngbTooltip]="'search.filters.filter.single-value.tooltip' | translate"
+      [attr.aria-label]="labelTranslation + ', ' + ('search.filters.filter.single-value.tooltip' | translate)"
+      aria-disabled="true"
+      tabindex="0">
+      <label class="mb-0 d-flex w-100">
+        <input type="checkbox" [checked]="false" disabled class="my-1 align-self-stretch filter-checkbox" tabindex="-1" aria-hidden="true"/>
+        <span class="w-100 ps-1 break-facet">
+          <span class="float-end badge bg-secondary rounded-pill mt-1 ms-1">{{filterValue.count | dsShortNumber}}</span>
+          {{  labelTranslation | dsCapitalize }}
+        </span>
+      </label>
+    </div>
+  } @else {
+    <a class="d-flex flex-row"
+      [tabIndex]="-1"
+      [routerLink]="[searchLink]"
+      [queryParams]="addQueryParams$ | async"
+      (click)="announceFilter();"
+      rel="nofollow">
+      <label class="mb-0 d-flex w-100">
+        <input type="checkbox" [checked]="false" class="my-1 align-self-stretch filter-checkbox" role="checkbox" tabindex="0"/>
+        <span class="w-100 ps-1 break-facet">
+          <span class="float-end badge bg-secondary rounded-pill mt-1 ms-1">{{filterValue.count | dsShortNumber}}</span>
+          {{  labelTranslation | dsCapitalize }}
+        </span>
+      </label>
+    </a>
+  }
 }
