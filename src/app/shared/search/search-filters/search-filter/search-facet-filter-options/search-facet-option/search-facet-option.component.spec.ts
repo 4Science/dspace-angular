@@ -14,6 +14,7 @@ import {
   ActivatedRoute,
   Router,
 } from '@angular/router';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { of as observableOf } from 'rxjs';
 
@@ -111,6 +112,49 @@ describe('SearchFacetOptionComponent', () => {
       fixture.detectChanges();
       const linkEl = fixture.debugElement.query(By.css('a'));
       expect(linkEl).not.toBeNull();
+    });
+  });
+
+  describe('when disabled is true', () => {
+    beforeEach(() => {
+      comp.isVisible = observableOf(true);
+      comp.disabled = true;
+      fixture.detectChanges();
+    });
+
+    it('should not render the facet option as a link', () => {
+      expect(fixture.debugElement.query(By.css('a'))).toBeNull();
+    });
+
+    it('should render the facet option as disabled', () => {
+      const disabledEl = fixture.debugElement.query(By.css('.disabled-facet'));
+      expect(disabledEl).not.toBeNull();
+      expect(disabledEl.nativeElement.getAttribute('aria-disabled')).toEqual('true');
+      expect(disabledEl.query(By.css('input[type="checkbox"]')).nativeElement.disabled).toBeTrue();
+    });
+
+    it('should show a tooltip explaining why the option is disabled', () => {
+      const tooltip = fixture.debugElement.query(By.directive(NgbTooltip)).injector.get(NgbTooltip);
+      expect(tooltip.ngbTooltip).toEqual('search.filters.filter.single-value.tooltip');
+    });
+
+    it('should not announce the filter when clicked', () => {
+      spyOn(comp, 'announceFilter');
+      fixture.debugElement.query(By.css('.disabled-facet')).nativeElement.click();
+      expect(comp.announceFilter).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when disabled is false', () => {
+    beforeEach(() => {
+      comp.isVisible = observableOf(true);
+      comp.disabled = false;
+      fixture.detectChanges();
+    });
+
+    it('should render the facet option as a link', () => {
+      expect(fixture.debugElement.query(By.css('a'))).not.toBeNull();
+      expect(fixture.debugElement.query(By.css('.disabled-facet'))).toBeNull();
     });
   });
 

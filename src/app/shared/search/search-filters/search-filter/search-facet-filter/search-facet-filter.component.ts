@@ -118,6 +118,12 @@ export class SearchFacetFilterComponent implements OnInit, OnDestroy {
    * Emits true if show the search text
    */
   isAvailableForShowSearchText: BehaviorSubject<boolean> = new BehaviorSubject(false);
+
+  /**
+   * Emits true when this facet has exactly one value, so selecting it would not narrow the results
+   */
+  hasSingleValue$: Observable<boolean>;
+
   /**
    * The value of the input field that is used to query for possible values for this filter
    */
@@ -183,6 +189,15 @@ export class SearchFacetFilterComponent implements OnInit, OnDestroy {
         mergeMap(() => this.retrieveFilterValues(false)),
       ).subscribe(),
       this.retrieveFilterValues().subscribe(),
+    );
+
+    this.hasSingleValue$ = combineLatest([
+      this.facetValues$.asObservable(),
+      this.isLastPage$.asObservable(),
+    ]).pipe(
+      map(([pages, isLastPage]: [FacetValues[], boolean]) => isLastPage &&
+        pages.reduce((count: number, page: FacetValues) => count + (page?.page?.length ?? 0), 0) === 1),
+      distinctUntilChanged(),
     );
 
     this.selectedAppliedFilters$ = combineLatest([

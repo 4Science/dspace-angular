@@ -9790,6 +9790,9 @@
   // "search.filters.filter.show-more": "Show more",
   "search.filters.filter.show-more": "Mostra altro",
 
+  // "search.filters.filter.single-value.tooltip": "This filter can't be applied: all the results share this value",
+  "search.filters.filter.single-value.tooltip": "Questo filtro non può essere applicato: tutti i risultati condividono questo valore",
+
   // "search.filters.filter.subject.head": "Subject",
   "search.filters.filter.subject.head": "Soggetto",
 
