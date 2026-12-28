@@ -313,6 +313,7 @@ export class SubmissionSectionUploadFileComponent implements OnChanges, OnInit, 
   public getBitstream(): Bitstream {
     return Object.assign(new Bitstream(), {
       uuid: this.fileData.uuid,
+      name: this.fileName,
     });
   }
 
