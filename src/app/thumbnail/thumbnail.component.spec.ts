@@ -21,6 +21,7 @@ import { FileService } from '../core/shared/file.service';
 import { getMockThemeService } from '../shared/mocks/theme-service.mock';
 import {
   createFailedRemoteDataObject,
+  createPendingRemoteDataObject,
   createSuccessfulRemoteDataObject,
 } from '../shared/remote-data.utils';
 import { ThemeService } from '../shared/theme-support/theme.service';
@@ -350,6 +351,21 @@ describe('ThumbnailComponent', () => {
 
         describe('if content can\'t be loaded', () => {
           errorHandler();
+        });
+      });
+
+      describe('if RemoteData is still pending', () => {
+        beforeEach(() => {
+          comp.thumbnail = createPendingRemoteDataObject();
+          comp.defaultImage = 'default/image.jpg';
+          comp.ngOnChanges({});
+          fixture.detectChanges();
+        });
+
+        it('should keep loading without falling back to the default image or placeholder', () => {
+          expect(comp.isLoading$.getValue()).toBeTrue();
+          expect(comp.src$.getValue()).toBeUndefined();
+          expect(fixture.debugElement.query(By.css('div.thumbnail-placeholder'))).toBeFalsy();
         });
       });
 
