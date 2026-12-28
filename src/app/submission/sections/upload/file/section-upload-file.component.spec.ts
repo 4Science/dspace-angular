@@ -25,6 +25,7 @@ import {
   of,
 } from 'rxjs';
 
+import { DSONameService } from '../../../../core/breadcrumbs/dso-name.service';
 import { JsonPatchOperationPathCombiner } from '../../../../core/json-patch/builder/json-patch-operation-path-combiner';
 import { JsonPatchOperationsBuilder } from '../../../../core/json-patch/builder/json-patch-operations-builder';
 import { HALEndpointService } from '../../../../core/shared/hal-endpoint.service';
@@ -225,6 +226,15 @@ describe('SubmissionSectionUploadFileComponent', () => {
       comp.ngOnChanges({});
 
       expect(comp.fileData).toEqual(fileData);
+    });
+
+    it('should build the bitstream with the file name, so the download link is properly labelled', () => {
+      comp.fileData = fileData;
+
+      const bitstream = comp.getBitstream();
+
+      expect(bitstream.uuid).toEqual(fileData.uuid);
+      expect(TestBed.inject(DSONameService).getName(bitstream)).toEqual(fileName);
     });
 
     it('should not show any buttons when ready-only is true', () => {
