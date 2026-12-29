@@ -95,6 +95,10 @@ export class ThumbnailComponent implements OnChanges {
    */
   ngOnChanges(changes: SimpleChanges): void {
     if (isPlatformBrowser(this.platformID)) {
+      if (this.thumbnail instanceof RemoteData && !this.thumbnail.hasCompleted) {
+        return;
+      }
+
       if (hasNoValue(this.thumbnail)) {
         this.setSrc(this.defaultImage);
         return;

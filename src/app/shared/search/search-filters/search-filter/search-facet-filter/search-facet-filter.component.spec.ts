@@ -278,6 +278,58 @@ describe('SearchFacetFilterComponent', () => {
     });
   });
 
+  describe('hasSingleValue$', () => {
+    const singleValuePage: Partial<FacetValues> = {
+      page: [facetValue1],
+      pageInfo: Object.assign(new PageInfo(), {
+        currentPage: 1,
+      }),
+    };
+    const otherSingleValuePage: Partial<FacetValues> = {
+      page: [facetValue2],
+      pageInfo: Object.assign(new PageInfo(), {
+        currentPage: 2,
+      }),
+    };
+    let hasSingleValue: boolean;
+
+    beforeEach(() => {
+      comp.hasSingleValue$.subscribe((value: boolean) => hasSingleValue = value);
+    });
+
+    it('should emit false when the facet has more than one value', () => {
+      expect(hasSingleValue).toBeFalse();
+    });
+
+    it('should emit true when the facet has exactly one value and no more pages', () => {
+      comp.isLastPage$.next(true);
+      comp.facetValues$.next([singleValuePage as FacetValues]);
+
+      expect(hasSingleValue).toBeTrue();
+    });
+
+    it('should emit false when the loaded page has one value but more pages are available', () => {
+      comp.isLastPage$.next(false);
+      comp.facetValues$.next([singleValuePage as FacetValues]);
+
+      expect(hasSingleValue).toBeFalse();
+    });
+
+    it('should emit false when the values are spread across multiple pages', () => {
+      comp.isLastPage$.next(true);
+      comp.facetValues$.next([singleValuePage as FacetValues, otherSingleValuePage as FacetValues]);
+
+      expect(hasSingleValue).toBeFalse();
+    });
+
+    it('should emit false when the facet has no values', () => {
+      comp.isLastPage$.next(true);
+      comp.facetValues$.next([]);
+
+      expect(hasSingleValue).toBeFalse();
+    });
+  });
+
   describe('when selected value has an authority', () => {
     let selectedValues$: BehaviorSubject<AppliedFilter[]>;
 

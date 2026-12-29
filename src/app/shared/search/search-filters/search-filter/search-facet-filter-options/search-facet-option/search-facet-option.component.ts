@@ -10,6 +10,7 @@ import {
   Router,
   RouterLink,
 } from '@angular/router';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import {
   TranslateModule,
   TranslateService,
@@ -36,6 +37,7 @@ import { getFacetValueForType } from '../../../../search.utils';
   imports: [
     AsyncPipe,
     CapitalizePipe,
+    NgbTooltipModule,
     RouterLink,
     ShortNumberPipe,
     TranslateModule,
@@ -60,6 +62,11 @@ export class SearchFacetOptionComponent implements OnInit {
    * True when the search component should show results on the current page
    */
   @Input() inPlaceSearch: boolean;
+
+  /**
+   * True when this option can't be selected, e.g. because it is the only value of the facet
+   */
+  @Input() disabled = false;
 
   /**
    * Emits true when this option should be visible and false when it should be invisible

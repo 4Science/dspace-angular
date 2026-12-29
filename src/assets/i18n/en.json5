@@ -6226,6 +6226,8 @@
 
   "search.filters.filter.show-more": "Show more",
 
+  "search.filters.filter.single-value.tooltip": "This filter can't be applied: all the results share this value",
+
   "search.filters.filter.subject.head": "Subject",
 
   "search.filters.filter.subject.placeholder": "Subject",
@@ -9803,5 +9805,4 @@
 
   // Do not add new labels below layout ones
   // All new labels should be placed together with similar ones, or in alphabetical orders
-
 }

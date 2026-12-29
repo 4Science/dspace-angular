@@ -15,3 +15,12 @@ a {
 .filter-checkbox {
     height: fit-content;
 }
+
+.disabled-facet {
+    cursor: not-allowed;
+    opacity: 0.65;
+
+    label, input {
+        cursor: not-allowed;
+    }
+}
