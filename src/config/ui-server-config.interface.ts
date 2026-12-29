@@ -11,6 +11,12 @@ export class UIServerConfig extends ServerConfig {
     max: number;
   };
 
-  // Trust X-FORWARDED-* headers from proxies
-  useProxies: boolean;
+  // Trust X-FORWARDED-* headers from proxies: true (every proxy), false (none), or the number of proxies in front
+  // of the server (see toTrustProxySetting() in config.util.ts)
+  useProxies: boolean | number;
+
+  // Name of the header in which the CDN in front of the server sets the address of the client, e.g.
+  // CloudFront-Viewer-Address (AWS CloudFront) or CF-Connecting-IP (Cloudflare). When set, the rate limiter counts
+  // the requests per this address, and the header is forwarded to the REST API (proxies.trusted.client_ip_header)
+  clientIpHeader?: string;
 }
