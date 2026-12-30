@@ -3,7 +3,9 @@
     [attr.aria-label]="'search.filters.remove' | translate:{ type: ('search.filters.applied.f.' + appliedFilter.filter + '.min') | translate, value: min }"
     [routerLink]="searchLink"
     [queryParams]="(removeParametersMin$ | async)"
-    class="badge bg-primary">
+    (click)="searchFilterService.minimizeAll()"
+    class="badge bg-primary"
+    rel="nofollow">
     <span class="d-flex">
       <span class="flex-grow-1 text-start">{{('search.filters.applied.f.' + appliedFilter.filter + '.min') | translate}}: {{ min }}</span>
       <span class="ps-1" aria-hidden="true">×</span>
@@ -15,7 +17,9 @@
     [attr.aria-label]="'search.filters.remove' | translate:{ type: ('search.filters.applied.f.' + appliedFilter.filter + '.max') | translate, value: max }"
     [routerLink]="searchLink"
     [queryParams]="(removeParametersMax$ | async)"
-    class="badge bg-primary">
+    (click)="searchFilterService.minimizeAll()"
+    class="badge bg-primary"
+    rel="nofollow">
     <span class="d-flex">
       <span class="flex-grow-1 text-start">{{('search.filters.applied.f.' + appliedFilter.filter + '.max') | translate}}: {{ max }}</span>
       <span class="ps-1" aria-hidden="true">×</span>

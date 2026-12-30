@@ -632,3 +632,7 @@ ngb-tooltip-window {
 .font-weight-bold {
   font-weight: 700 !important;
 }
+
+.item-page-field {
+  max-width: var(--ds-item-page-field-max-width);
+}
